@@ -1,0 +1,14 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+## Font Size and Typography
+
+- Use semantic text utilities instead of generic Tailwind classes
+- Most common: `text-caption` , `text-body`
+- Headings: `text-heading-sm` , `text-heading-lg`
+- Forms: `text-form-label`, `form-xs`
+- Tables: `text-table-header`, `text-table-cell`
+- Navigation: `text-nav`
+- Never mix semantic classes with generic Tailwind text classes

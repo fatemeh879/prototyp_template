@@ -1,0 +1,254 @@
+# Component Design System Rules
+
+Guidelines for building consistent, reusable, and maintainable components across the design system.
+
+## Component API Design
+
+### Props Design Patterns
+- Use descriptive prop names that clearly indicate purpose: `isLoading` not `loading`
+- Implement consistent prop naming across similar components
+- Provide sensible defaults for all non-required props
+- Use union types for controlled prop values: `size: 'sm' | 'md' | 'lg' | 'xl'`
+- Group related props with consistent naming patterns: `titleText`, `titleIcon`, `titleAction`
+
+### Prop Validation and Types
+- Define all prop interfaces with clear TypeScript types
+- Use branded types for component-specific values
+- Implement proper optional vs required prop distinction
+- Provide JSDoc comments for complex prop interfaces
+- Use generic types for flexible component APIs
+
+```typescript
+interface ButtonProps {
+  /** Button content */
+  children?: string | VNode
+  /** Visual style variant */
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
+  /** Button size */
+  size?: 'sm' | 'md' | 'lg' | 'xl'
+  /** Loading state */
+  isLoading?: boolean
+  /** Disabled state */
+  disabled?: boolean
+  /** Icon to display */
+  icon?: Component
+  /** Icon position */
+  iconPosition?: 'left' | 'right'
+}
+```
+
+### Event Handling Patterns
+- Use consistent event naming: `onUpdate`, `onChange`, `onSubmit`
+- Emit events with descriptive names and proper payload types
+- Provide both event object and direct value when applicable
+- Use proper TypeScript event typing with generics
+- Document all emitted events with their payload structure
+
+## Component Composition
+
+### Slot Architecture
+- Use named slots for flexible content areas
+- Provide default slot content when appropriate
+- Use scoped slots to pass data to parent components
+- Maintain consistent slot naming across similar components
+- Document slot contracts and expected content
+
+```vue
+<!-- Good slot design -->
+<template>
+  <div class="card">
+    <header v-if="$slots.header" class="card-header">
+      <slot name="header" :title="title" :subtitle="subtitle" />
+    </header>
+
+    <main class="card-content">
+      <slot :data="data" :loading="isLoading" />
+    </main>
+
+    <footer v-if="$slots.footer" class="card-footer">
+      <slot name="footer" :actions="actions" />
+    </footer>
+  </div>
+</template>
+```
+
+### Component Hierarchies
+- Build components from smaller, focused sub-components
+- Use composition over inheritance for component relationships
+- Create clear parent-child communication patterns
+- Implement proper component boundaries and responsibilities
+- Use provide/inject for deep component trees when appropriate
+
+### Compound Components
+- Design related components to work together seamlessly
+- Use consistent APIs across component families
+- Implement shared state management for compound components
+- Provide both individual and compound usage patterns
+- Document component relationships and dependencies
+
+## Design Tokens and Consistency
+
+### Size and Spacing Standards
+- Use consistent sizing scales: `xs`, `sm`, `md`, `lg`, `xl`, `2xl`
+- Implement standard spacing patterns based on design tokens
+- Use consistent padding and margin scales across components
+- Apply standard border radius and shadow patterns
+- Maintain consistent icon sizing within components
+
+### Color and Theme Integration
+- Use semantic color names from the design system
+- Implement consistent color application patterns
+- Support both light and dark theme variants
+- Use proper color contrast for accessibility compliance
+- Provide theme-aware color selection logic
+
+### Typography Standards
+- Use consistent font sizing and weight patterns
+- Implement standard line height and letter spacing
+- Apply consistent text color hierarchies
+- Use proper heading and body text relationships
+- Maintain readable text across all component states
+
+## State Management Patterns
+
+### Component State
+- Keep component state minimal and focused
+- Use reactive state for UI interactions
+- Implement proper state initialization patterns
+- Handle state cleanup in unmounted lifecycle
+- Use computed properties for derived state
+
+### Loading and Error States
+- Implement consistent loading state patterns across all components
+- Use standard loading indicators and skeleton patterns
+- Provide proper error state handling and display
+- Implement retry mechanisms where appropriate
+- Show appropriate feedback during state transitions
+
+### Form Component Patterns
+- Use consistent validation state indicators
+- Implement standard error message display patterns
+- Provide proper form field labeling and help text
+- Use consistent form submission and reset patterns
+- Handle form state management consistently
+
+## Accessibility Standards
+
+### ARIA Implementation
+- Provide proper ARIA labels and descriptions
+- Implement correct ARIA states and properties
+- Use semantic HTML elements as the foundation
+- Ensure proper screen reader navigation
+- Test components with assistive technologies
+
+### Keyboard Navigation
+- Implement proper focus management in all interactive components
+- Use consistent keyboard shortcuts and navigation patterns
+- Provide visible focus indicators
+- Handle tab order appropriately
+- Support escape key functionality in overlays
+
+### Visual Accessibility
+- Maintain proper color contrast ratios (WCAG AA/AAA)
+- Support high contrast mode and reduced motion preferences
+- Use consistent focus ring styling
+- Provide alternative text for images and icons
+- Ensure components work at different zoom levels
+
+## Component Documentation
+
+### API Documentation
+- Document all props with clear descriptions and examples
+- Provide usage examples for common scenarios
+- Document all slots and their expected content
+- List all emitted events with payload descriptions
+- Include accessibility notes and keyboard shortcuts
+
+### Design Guidelines
+- Provide visual examples of component usage
+- Document when to use each component variant
+- Show proper spacing and layout relationships
+- Include do's and don'ts for component usage
+- Maintain up-to-date Storybook stories for all components
+
+### Code Examples
+- Provide TypeScript usage examples
+- Show integration with forms and data
+- Demonstrate accessibility implementations
+- Include performance optimization examples
+- Document testing approaches and patterns
+
+## Performance Patterns
+
+### Component Optimization
+- Use proper key attributes for list rendering
+- Implement lazy loading for heavy components
+- Use Vue's built-in optimization features (v-memo, v-once)
+- Minimize reactive dependencies in computed properties
+- Profile component render performance
+
+### Bundle Management
+- Keep component dependencies minimal and focused
+- Use proper tree-shaking for unused code
+- Implement code splitting for large component libraries
+- Monitor component bundle sizes
+- Use dynamic imports for conditionally loaded components
+
+## Testing Standards
+
+### Component Testing
+- Test all component props and their effects
+- Verify proper event emission and handling
+- Test all component states and transitions
+- Validate accessibility features
+- Test responsive behavior and breakpoints
+
+### Visual Testing
+- Maintain visual regression tests for all components
+- Test component variants and states visually
+- Verify proper theming and color implementation
+- Test components at different viewport sizes
+- Validate component behavior with real content
+
+## Common Patterns
+
+### Data Display Components
+- Use consistent data formatting patterns
+- Implement proper empty state handling
+- Provide loading states for async data
+- Use consistent pagination and filtering patterns
+- Handle data errors gracefully
+
+### Interactive Components
+- Implement consistent hover, focus, and active states
+- Use standard transition and animation patterns
+- Provide proper feedback for user interactions
+- Handle disabled states consistently
+- Implement proper validation and error handling
+
+### Layout Components
+- Use consistent grid and flexbox patterns
+- Implement responsive layout behaviors
+- Provide proper content overflow handling
+- Use consistent breakpoint definitions
+- Handle dynamic content sizing appropriately
+
+## Quality Assurance
+
+### Code Review Guidelines
+- Verify component follows established design patterns
+- Check for proper TypeScript usage and type safety
+- Ensure accessibility standards are met
+- Validate responsive design implementation
+- Review component API for consistency with existing patterns
+
+### Component Checklist
+- [ ] Props are properly typed and documented
+- [ ] Events are consistently named and typed
+- [ ] Accessibility requirements are implemented
+- [ ] Component is responsive and works on all breakpoints
+- [ ] Loading and error states are handled
+- [ ] Component follows established visual patterns
+- [ ] Storybook story exists with all variants
+- [ ] Unit tests cover main functionality
+- [ ] Component is properly exported from index files

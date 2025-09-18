@@ -1,0 +1,78 @@
+---
+description: Project structure, type organization, imports, and code standards for maintaining consistency across the codebase
+globs: **/*.ts, **/*.tsx, **/*.vue, **/*.js, **/*.jsx
+---
+
+# Project Structure & Organization
+
+## Types and Interfaces
+
+- Avoid using `any` - use specific types, `unknown`, or create proper interfaces instead
+- Use `interface` for object shapes and extensible definitions
+- Use `type` for unions, intersections, computed types, and non-extensible definitions
+- All shared types must be defined and organized in the `src/types/` directory
+- Component prop interfaces are an exception - co-locate them with their components
+- Use descriptive names: `UserProfile` not `User`, `ApiResponse<T>` not `Response`
+- Prefix component props interfaces with component name: `ButtonProps`, `ModalProps`
+
+## Import Organization
+
+### Import Paths
+- Use absolute imports with the `@/` alias pointing to the `src/` folder for all imports
+- Exception: Use relative imports only within `index.ts` files for barrel exports
+- Never use relative imports like `../../../components/Button`
+- Prefer `import { Button } from '@/components/Button'`
+
+### Re-exports
+- Never re-export types from other files
+- If a type is used in multiple files, import it directly from where it's defined
+- Use barrel exports (`index.ts`) only for organizing component exports, not types
+- Keep a single source of truth for each type definition
+
+## Code Organization
+
+### Type Organization
+- Group related types in the same file (`user.ts` for `User`, `UserProfile`, `UserSettings`)
+- Use descriptive file names that reflect the domain
+- Export types individually, not as default exports
+- Keep component prop interfaces co-located with their components
+- Document complex types with JSDoc comments
+
+### File Naming
+- Use kebab-case for file names: `user-profile.ts`
+- Use PascalCase for component files: `UserProfile.vue`
+- Be consistent within the same directory
+
+## ESLint and Code Quality
+
+### ESLint Configuration
+- Always follow the project's ESLint rules defined in `eslint.config.js`
+- Do not disable ESLint rules.
+- Address all ESLint warnings, not just errors
+
+### Code Standards
+- Enable strict TypeScript configuration
+- Use consistent formatting (Prettier integration recommended)
+- Maintain consistent naming conventions across the codebase
+- Write self-documenting code that reduces the need for comments
+- Use meaningful variable and function names
+
+## Best Practices
+
+### Type Safety
+- Leverage TypeScript's strict mode for better type checking
+- Use type guards for runtime type validation
+- Implement proper error types for different failure modes
+- Avoid type assertions unless absolutely necessary
+
+### Maintainability
+- Keep files focused and under 300 lines when possible
+- Extract complex types into separate files
+- Use consistent patterns across similar components
+- Document public APIs and complex business logic
+
+### Performance
+- Avoid deep nesting in type definitions
+- Use `const assertions` for immutable data structures
+- Implement proper lazy loading for large components
+- Consider bundle size impact when adding new dependencies

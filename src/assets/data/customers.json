@@ -1,0 +1,122 @@
+[
+  {
+    "customerId": "CUST-001",
+    "customerName": "Acme Corporation",
+    "customerNumber": "10001",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-002",
+    "customerName": "TechStart AB",
+    "customerNumber": "10002",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-003",
+    "customerName": "Nordic Solutions",
+    "customerNumber": "10003",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-004",
+    "customerName": "Green Energy Ltd",
+    "customerNumber": "10004",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-005",
+    "customerName": "Digital Dynamics",
+    "customerNumber": "10005",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-006",
+    "customerName": "Retail Masters",
+    "customerNumber": "10006",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-007",
+    "customerName": "Construction Plus",
+    "customerNumber": "10007",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-008",
+    "customerName": "Healthcare Systems",
+    "customerNumber": "10008",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-009",
+    "customerName": "Food & Beverage Co",
+    "customerNumber": "10009",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-010",
+    "customerName": "Transport Solutions",
+    "customerNumber": "10010",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-011",
+    "customerName": "Manufacturing Corp",
+    "customerNumber": "10011",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-012",
+    "customerName": "Financial Services",
+    "customerNumber": "10012",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-013",
+    "customerName": "Educational Institute",
+    "customerNumber": "10013",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-014",
+    "customerName": "Media Group",
+    "customerNumber": "10014",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-015",
+    "customerName": "Consulting Experts",
+    "customerNumber": "10015",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-016",
+    "customerName": "Real Estate Partners",
+    "customerNumber": "10016",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-017",
+    "customerName": "Software Solutions",
+    "customerNumber": "10017",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-018",
+    "customerName": "Automotive Group",
+    "customerNumber": "10018",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-019",
+    "customerName": "Tourism Agency",
+    "customerNumber": "10019",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "customerId": "CUST-020",
+    "customerName": "Security Systems",
+    "customerNumber": "10020",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  }
+]

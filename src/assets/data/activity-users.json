@@ -1,0 +1,38 @@
+[
+  {
+    "userId": "USER-001",
+    "name": "Anna Andersson",
+    "email": "anna.andersson@company.com",
+    "role": "user"
+  },
+  {
+    "userId": "USER-002",
+    "name": "Erik Eriksson",
+    "email": "erik.eriksson@company.com",
+    "role": "manager"
+  },
+  {
+    "userId": "USER-003",
+    "name": "Maria Johansson",
+    "email": "maria.johansson@company.com",
+    "role": "user"
+  },
+  {
+    "userId": "USER-004",
+    "name": "Lars Larsson",
+    "email": "lars.larsson@company.com",
+    "role": "admin"
+  },
+  {
+    "userId": "USER-005",
+    "name": "Sara Nilsson",
+    "email": "sara.nilsson@company.com",
+    "role": "user"
+  },
+  {
+    "userId": "USER-006",
+    "name": "Johan Petersson",
+    "email": "johan.petersson@company.com",
+    "role": "manager"
+  }
+]

@@ -1,0 +1,10 @@
+export { default as Dialog } from '@/ui/dialog/Dialog.vue';
+export { default as DialogClose } from '@/ui/dialog/DialogClose.vue';
+export { default as DialogContent } from '@/ui/dialog/DialogContent.vue';
+export { default as DialogDescription } from '@/ui/dialog/DialogDescription.vue';
+export { default as DialogFooter } from '@/ui/dialog/DialogFooter.vue';
+export { default as DialogHeader } from '@/ui/dialog/DialogHeader.vue';
+export { default as DialogOverlay } from '@/ui/dialog/DialogOverlay.vue';
+export { default as DialogScrollContent } from '@/ui/dialog/DialogScrollContent.vue';
+export { default as DialogTitle } from '@/ui/dialog/DialogTitle.vue';
+export { default as DialogTrigger } from '@/ui/dialog/DialogTrigger.vue';

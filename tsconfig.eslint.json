@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "lib": ["DOM", "ES2015", "ES2020", "ES2021", "ES2022"],
+    "types": ["vite/client", "node", "estree", "vitest/globals"],
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "src/**/*.js",
+    "src/**/*.jsx",
+    "tests/**/*.ts",
+    "tests/**/*.js",
+    ".storybook/**/*.ts",
+    ".storybook/**/*.js",
+    "*.ts",
+    "*.js"
+  ],
+  "exclude": ["node_modules", "dist", "coverage"]
+}

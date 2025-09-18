@@ -1,0 +1,182 @@
+[
+  {
+    "quoteId": "QUOTE-001",
+    "quoteNumber": "Q-2024-001",
+    "customerId": "CUST-001",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-002",
+    "quoteNumber": "Q-2024-002",
+    "customerId": "CUST-001",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-003",
+    "quoteNumber": "Q-2024-003",
+    "customerId": "CUST-002",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-004",
+    "quoteNumber": "Q-2024-004",
+    "customerId": "CUST-003",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-005",
+    "quoteNumber": "Q-2024-005",
+    "customerId": "CUST-002",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-006",
+    "quoteNumber": "Q-2024-006",
+    "customerId": "CUST-004",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-007",
+    "quoteNumber": "Q-2024-007",
+    "customerId": "CUST-005",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-008",
+    "quoteNumber": "Q-2024-008",
+    "customerId": "CUST-003",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-009",
+    "quoteNumber": "Q-2024-009",
+    "customerId": "CUST-006",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-010",
+    "quoteNumber": "Q-2024-010",
+    "customerId": "CUST-007",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-011",
+    "quoteNumber": "Q-2024-011",
+    "customerId": "CUST-008",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-012",
+    "quoteNumber": "Q-2024-012",
+    "customerId": "CUST-004",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-013",
+    "quoteNumber": "Q-2024-013",
+    "customerId": "CUST-009",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-014",
+    "quoteNumber": "Q-2024-014",
+    "customerId": "CUST-010",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-015",
+    "quoteNumber": "Q-2024-015",
+    "customerId": "CUST-005",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-016",
+    "quoteNumber": "Q-2024-016",
+    "customerId": "CUST-011",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-017",
+    "quoteNumber": "Q-2024-017",
+    "customerId": "CUST-012",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-018",
+    "quoteNumber": "Q-2024-018",
+    "customerId": "CUST-006",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-019",
+    "quoteNumber": "Q-2024-019",
+    "customerId": "CUST-013",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-020",
+    "quoteNumber": "Q-2024-020",
+    "customerId": "CUST-014",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-021",
+    "quoteNumber": "Q-2024-021",
+    "customerId": "CUST-015",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-022",
+    "quoteNumber": "Q-2024-022",
+    "customerId": "CUST-007",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-023",
+    "quoteNumber": "Q-2024-023",
+    "customerId": "CUST-016",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-024",
+    "quoteNumber": "Q-2024-024",
+    "customerId": "CUST-017",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-025",
+    "quoteNumber": "Q-2024-025",
+    "customerId": "CUST-018",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-026",
+    "quoteNumber": "Q-2024-026",
+    "customerId": "CUST-008",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-027",
+    "quoteNumber": "Q-2024-027",
+    "customerId": "CUST-019",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-028",
+    "quoteNumber": "Q-2024-028",
+    "customerId": "CUST-020",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-029",
+    "quoteNumber": "Q-2024-029",
+    "customerId": "CUST-009",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "quoteId": "QUOTE-030",
+    "quoteNumber": "Q-2024-030",
+    "customerId": "CUST-011",
+    "syncedAt": "2024-01-15T10:30:00Z"
+  }
+]
