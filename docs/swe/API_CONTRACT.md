@@ -113,6 +113,7 @@ Frontenden mappar typade felkoder internt (se `HttpClient.getErrorCode`).
   - Synkroniserar kunder från Visma.net
 
 Typen `Customer`:
+
 ```
 {
   customerId: string,
@@ -143,6 +144,7 @@ Typen `Customer`:
   - Synkroniserar offerter från Visma.net
 
 Typen `Quote`:
+
 ```
 {
   quoteId: string,
@@ -155,7 +157,8 @@ Typen `Quote`:
 ### Aktiviteter (`/activities`)
 
 - GET `/activities`
-  - query: `page?, pageSize?, sort?, order?, search?, customerId?, quoteId?, status?, activityType?, ownerUserId?, dateFrom?, dateTo?, followUpDateFrom?, followUpDateTo?`
+  - query:
+    `page?, pageSize?, sort?, order?, search?, customerId?, quoteId?, status?, activityType?, ownerUserId?, dateFrom?, dateTo?, followUpDateFrom?, followUpDateTo?`
   - response:
     ```
     {
@@ -203,6 +206,7 @@ Typen `Quote`:
   - response: `Activity[]`
 
 Typen `Activity`:
+
 ```
 {
   activityId: string,
@@ -224,6 +228,7 @@ Typen `Activity`:
 ```
 
 Typen `CreateActivityRequest`:
+
 ```
 {
   customerId: string,
@@ -238,6 +243,7 @@ Typen `CreateActivityRequest`:
 ```
 
 Typen `UpdateActivityRequest`:
+
 ```
 {
   customerId?: string,

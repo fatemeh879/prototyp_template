@@ -66,7 +66,9 @@ test.describe('Activities Application', () => {
     await page.waitForLoadState('networkidle');
 
     // Navigate to activities via sidebar or navigation
-    const activitiesLink = page.locator('a[href*="/activities"], nav a', { hasText: /Activities?/i }).first();
+    const activitiesLink = page
+      .locator('a[href*="/activities"], nav a', { hasText: /Activities?/i })
+      .first();
     if (await activitiesLink.isVisible()) {
       await activitiesLink.click();
       await page.waitForLoadState('networkidle');

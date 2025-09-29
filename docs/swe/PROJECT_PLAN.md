@@ -2,7 +2,9 @@
 
 ### Mål och scope
 
-- Övergripande mål: Skapa ett minimalt system som kompleterar Visma.net för spårning av kundaktiviteter, offerter och leveranser med fokus på uppgifter och uppföljning
+- Övergripande mål: Skapa ett minimalt system som kompleterar Visma.net för
+  spårning av kundaktiviteter, offerter och leveranser med fokus på uppgifter
+  och uppföljning
 - Avgränsningar:
   - Endast befintliga kunder (ej prospekt/suspect-stadier)
   - Minimal CRM-funktionalitet - fokus på aktivitetsspårning
@@ -11,9 +13,12 @@
 
 ### Milstolpar
 
-- M1: Grundläggande prototyp (Vecka 1) — leverabler: Datamodeller, mockdata, grundläggande UI-struktur
-- M2: Kärnfunktionalitet (Vecka 2-3) — leverabler: Aktivitetshantering, Kanban-board, uppgiftslistor
-- M3: Integration och polish (Vecka 4) — leverabler: Visma.net-integration, komplett UI, prestanda-optimering
+- M1: Grundläggande prototyp (Vecka 1) — leverabler: Datamodeller, mockdata,
+  grundläggande UI-struktur
+- M2: Kärnfunktionalitet (Vecka 2-3) — leverabler: Aktivitetshantering,
+  Kanban-board, uppgiftslistor
+- M3: Integration och polish (Vecka 4) — leverabler: Visma.net-integration,
+  komplett UI, prestanda-optimering
 
 ### Leverabler per milstolpe
 
@@ -40,8 +45,10 @@
 
 ### Kvalitetsgrindar
 
-- UI i sidor som använder `DetailPage.vue` följer `form-xs`/`label-xs` och shadcn-komponenter
-- Ingen direkt åtkomst till `localStorage`/`window` utanför composables med guards
+- UI i sidor som använder `DetailPage.vue` följer `form-xs`/`label-xs` och
+  shadcn-komponenter
+- Ingen direkt åtkomst till `localStorage`/`window` utanför composables med
+  guards
 - Kanban-board presterar väl med 1000+ aktiviteter
 - Alla formulär använder shadcn/ui-komponenter med korrekt validering
 - API-endpoints följer REST-konventioner och dokumenterat kontrakt
@@ -50,10 +57,14 @@
 
 ### Risker och motåtgärder
 
-- R1: Visma.net API-begränsningar eller otillgänglighet → Implementera robust mockdata och fallback-lösningar
-- R2: Prestanda vid stora datamängder → Implementera paginering och virtualisering tidigt
-- R3: Komplexitet i Kanban drag-and-drop → Använd beprövad bibliotek (dnd-kit eller liknande)
-- R4: Användarförväntningar överstiger scope → Tydlig kommunikation om avgränsningar och framtida fas 2
+- R1: Visma.net API-begränsningar eller otillgänglighet → Implementera robust
+  mockdata och fallback-lösningar
+- R2: Prestanda vid stora datamängder → Implementera paginering och
+  virtualisering tidigt
+- R3: Komplexitet i Kanban drag-and-drop → Använd beprövad bibliotek (dnd-kit
+  eller liknande)
+- R4: Användarförväntningar överstiger scope → Tydlig kommunikation om
+  avgränsningar och framtida fas 2
 
 ### Teknisk arkitektur
 

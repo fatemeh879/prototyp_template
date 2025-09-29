@@ -29,7 +29,9 @@ test.describe('Button Click Test', () => {
     console.log('=== AFTER CLICK STATE ===');
 
     // Check if button text changed
-    const afterClickButton = page.locator('button:has-text("Cancel"), button:has-text("New Activity")');
+    const afterClickButton = page.locator(
+      'button:has-text("Cancel"), button:has-text("New Activity")'
+    );
     const afterClickButtonText = await afterClickButton.textContent();
     console.log(`After click button text: "${afterClickButtonText}"`);
 

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "followup-email",
+    "name": "Follow-up Email",
+    "subject": "Follow-up: {{taskName}}",
+    "body": "Hi {{customerName}},\n\nI hope this email finds you well. I'm following up on {{taskName}} for project {{projectName}}.\n\n{{taskDescription}}\n\nPlease let me know if you have any questions or need any additional information.\n\nBest regards,\n{{senderName}}\n{{senderTitle}}\n{{companyName}}",
+    "variables": [
+      "taskName",
+      "customerName",
+      "projectName",
+      "taskDescription",
+      "senderName",
+      "senderTitle",
+      "companyName"
+    ],
+    "category": "followup"
+  },
+  {
+    "id": "meeting-request",
+    "name": "Meeting Request",
+    "subject": "Meeting Request: {{taskName}}",
+    "body": "Hi {{customerName}},\n\nI would like to schedule a meeting to discuss {{taskName}} for project {{projectName}}.\n\nProposed meeting details:\n- Date: {{meetingDate}}\n- Time: {{meetingTime}}\n- Duration: {{meetingDuration}}\n- Location: {{meetingLocation}}\n\nAgenda:\n{{taskDescription}}\n\nPlease confirm your availability or suggest an alternative time that works better for you.\n\nLooking forward to our discussion.\n\nBest regards,\n{{senderName}}\n{{senderTitle}}\n{{companyName}}",
+    "variables": [
+      "taskName",
+      "customerName",
+      "projectName",
+      "meetingDate",
+      "meetingTime",
+      "meetingDuration",
+      "meetingLocation",
+      "taskDescription",
+      "senderName",
+      "senderTitle",
+      "companyName"
+    ],
+    "category": "meeting"
+  },
+  {
+    "id": "project-update",
+    "name": "Project Update",
+    "subject": "Project Update: {{projectName}}",
+    "body": "Hi {{customerName}},\n\nI wanted to provide you with an update on project {{projectName}}.\n\nCurrent Status: {{projectStatus}}\nCompleted Tasks: {{completedTasks}}\nUpcoming Tasks: {{upcomingTasks}}\n\nProgress Summary:\n{{taskDescription}}\n\nNext Steps:\n- {{nextSteps}}\n\nPlease don't hesitate to reach out if you have any questions or concerns.\n\nBest regards,\n{{senderName}}\n{{senderTitle}}\n{{companyName}}",
+    "variables": [
+      "customerName",
+      "projectName",
+      "projectStatus",
+      "completedTasks",
+      "upcomingTasks",
+      "taskDescription",
+      "nextSteps",
+      "senderName",
+      "senderTitle",
+      "companyName"
+    ],
+    "category": "update"
+  },
+  {
+    "id": "call-summary",
+    "name": "Call Summary",
+    "subject": "Call Summary: {{taskName}}",
+    "body": "Hi {{customerName}},\n\nThank you for taking the time to speak with me today regarding {{taskName}} for project {{projectName}}.\n\nCall Summary:\n{{taskDescription}}\n\nAction Items:\n- {{actionItems}}\n\nNext Steps:\n- {{nextSteps}}\n\nIf I missed anything or if you have any additional thoughts, please let me know.\n\nBest regards,\n{{senderName}}\n{{senderTitle}}\n{{companyName}}",
+    "variables": [
+      "taskName",
+      "customerName",
+      "projectName",
+      "taskDescription",
+      "actionItems",
+      "nextSteps",
+      "senderName",
+      "senderTitle",
+      "companyName"
+    ],
+    "category": "followup"
+  },
+  {
+    "id": "task-completion",
+    "name": "Task Completion Notification",
+    "subject": "Completed: {{taskName}}",
+    "body": "Hi {{customerName}},\n\nI'm pleased to inform you that {{taskName}} for project {{projectName}} has been completed.\n\nCompleted Work:\n{{taskDescription}}\n\nDeliverables:\n- {{deliverables}}\n\nNext Steps:\n- {{nextSteps}}\n\nPlease review the completed work and let me know if you have any questions or feedback.\n\nBest regards,\n{{senderName}}\n{{senderTitle}}\n{{companyName}}",
+    "variables": [
+      "taskName",
+      "customerName",
+      "projectName",
+      "taskDescription",
+      "deliverables",
+      "nextSteps",
+      "senderName",
+      "senderTitle",
+      "companyName"
+    ],
+    "category": "update"
+  },
+  {
+    "id": "general-inquiry",
+    "name": "General Inquiry",
+    "subject": "Inquiry: {{subject}}",
+    "body": "Hi {{customerName}},\n\nI hope you're doing well. I wanted to reach out regarding {{subject}}.\n\n{{messageBody}}\n\nPlease let me know your thoughts or if you need any additional information.\n\nBest regards,\n{{senderName}}\n{{senderTitle}}\n{{companyName}}",
+    "variables": [
+      "customerName",
+      "subject",
+      "messageBody",
+      "senderName",
+      "senderTitle",
+      "companyName"
+    ],
+    "category": "general"
+  }
+]

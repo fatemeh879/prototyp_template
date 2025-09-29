@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Navigation and Form Tests', () => {
-  test('should navigate to new activity page when clicking New Activity button', async ({ page }) => {
+  test('should navigate to new activity page when clicking New Activity button', async ({
+    page,
+  }) => {
     console.log('=== TESTING NEW ACTIVITY NAVIGATION ===');
 
     // Navigate to activities page

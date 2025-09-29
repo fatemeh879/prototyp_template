@@ -49,7 +49,7 @@
           drag-class="drag-card"
           class="kanban-content p-2 space-y-2 min-h-[400px]"
           item-key="activityId"
-          @change="handleDragChange"
+          @change="event => handleDragChange(event, column.id)"
         >
           <template #item="{ element: activity }">
             <ActivityKanbanCard
@@ -88,7 +88,7 @@
           drag-class="drag-card"
           class="kanban-content p-2 space-y-2 min-h-[200px]"
           item-key="activityId"
-          @change="handleDragChange"
+          @change="event => handleDragChange(event, 'inquiry')"
         >
           <template #item="{ element: activity }">
             <ActivityKanbanCard
@@ -124,7 +124,7 @@
           drag-class="drag-card"
           class="kanban-content p-2 space-y-2 min-h-[200px]"
           item-key="activityId"
-          @change="handleDragChange"
+          @change="event => handleDragChange(event, 'quote')"
         >
           <template #item="{ element: activity }">
             <ActivityKanbanCard
@@ -160,7 +160,7 @@
           drag-class="drag-card"
           class="kanban-content p-2 space-y-2 min-h-[200px]"
           item-key="activityId"
-          @change="handleDragChange"
+          @change="event => handleDragChange(event, 'delivery')"
         >
           <template #item="{ element: activity }">
             <ActivityKanbanCard
@@ -196,7 +196,7 @@
           drag-class="drag-card"
           class="kanban-content p-2 space-y-2 min-h-[200px]"
           item-key="activityId"
-          @change="handleDragChange"
+          @change="event => handleDragChange(event, 'completed')"
         >
           <template #item="{ element: activity }">
             <ActivityKanbanCard
@@ -286,28 +286,17 @@ watch(
 );
 
 // Handle drag and drop changes
-const handleDragChange = (event: any) => {
+const handleDragChange = (event: any, targetStatus: string) => {
   if (event.added) {
     // An item was added to this column
     const activity = event.added.element;
-    const newStatus = getStatusFromColumn(event.added.newIndex, activity);
 
-    if (activity.status !== newStatus) {
-      // Update the activity status
-      activity.status = newStatus;
-      emit('update:status', activity.activityId, newStatus);
+    if (activity.status !== targetStatus) {
+      // Don't update the local status immediately - let the parent handle it
+      // This prevents conflicts with the parent's state management
+      emit('update:status', activity.activityId, targetStatus);
     }
   }
-};
-
-// Helper function to determine status based on which column the item is in
-const getStatusFromColumn = (index: number, activity: Activity): string => {
-  // Check which column contains this activity
-  if (inquiryActivities.value.includes(activity)) return 'inquiry';
-  if (quoteActivities.value.includes(activity)) return 'quote';
-  if (deliveryActivities.value.includes(activity)) return 'delivery';
-  if (completedActivities.value.includes(activity)) return 'completed';
-  return activity.status; // fallback
 };
 
 // Handle manual status updates from cards

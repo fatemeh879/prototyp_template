@@ -171,7 +171,18 @@ const handleDelete = (item: Record<string, unknown>, event: Event) => {
 };
 
 const getCellValue = (item: Record<string, unknown>, column: TableColumn) => {
-  const value = item[String(column.key)];
+  // Support nested property access with dot notation
+  let value = item;
+  const keyParts = String(column.key).split('.');
+
+  for (const part of keyParts) {
+    if (value && typeof value === 'object' && part in value) {
+      value = value[part];
+    } else {
+      value = undefined;
+      break;
+    }
+  }
 
   // Apply formatting if provided
   if (column.format && value !== null && value !== undefined) {
@@ -352,7 +363,12 @@ defineExpose({
               </div>
 
               <!-- Regular text -->
-              <span v-else>{{ getCellValue(item, column) }}</span>
+              <span v-else-if="!column.format" class="whitespace-nowrap">
+                {{ getCellValue(item, column) }}
+              </span>
+
+              <!-- Formatted content (may contain HTML) -->
+              <span v-else class="whitespace-nowrap" v-html="getCellValue(item, column)"></span>
             </TableCell>
           </TableRow>
         </TableBody>

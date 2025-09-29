@@ -25,6 +25,13 @@ export type {
   KanbanData,
   PaginatedResponse,
   SyncResponse,
+  // Page management entities
+  Page,
+  PageLayout,
+  LayoutComponent,
+  CreatePageRequest,
+  UpdatePageRequest,
+  PageTemplate,
 } from './entities';
 
 // Authentication and user management (excluding deprecated User)

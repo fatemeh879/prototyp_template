@@ -1,9 +1,8 @@
 <template>
   <div>
-    <StandardHeader title="Activities" :breadcrumbs="breadcrumbItems" />
-
     <ListPage
       title="Activities"
+      :breadcrumbs="breadcrumbItems"
       :data="activities"
       :loading="loading"
       :columns="columns"
@@ -11,6 +10,11 @@
       :current-page="currentPage"
       :items-per-page="pageSize"
       :add-actions="addActions"
+      search-placeholder="Search activities..."
+      :search-query="searchQuery"
+      :filters="filterOptions"
+      @update:search-query="searchQuery = $event"
+      @filter-change="handleFilterChange"
       @create="handleCreate"
       @edit="handleEdit"
       @delete="handleDelete"
@@ -19,72 +23,6 @@
       @update:page-size="pageSize = $event"
       @row-click="handleRowClick"
     >
-      <template #controls>
-        <div class="flex flex-col lg:flex-row gap-4 mb-6">
-          <!-- Search -->
-          <div class="flex-1 relative">
-            <Input
-              v-model="searchQuery"
-              placeholder="Search activities..."
-              class="form-xs w-full"
-              :class="{ 'pr-8': showSearchLoading }"
-              @input="handleSearch"
-            />
-            <div
-              v-if="showSearchLoading"
-              class="absolute right-2 top-1/2 transform -translate-y-1/2"
-            >
-              <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-primary"></div>
-            </div>
-          </div>
-
-          <!-- Filters -->
-          <div class="flex flex-wrap gap-2 lg:flex-nowrap">
-            <Select v-model="statusFilter" class="form-xs w-full sm:w-32">
-              <SelectTrigger>
-                <SelectValue placeholder="Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Status</SelectItem>
-                <SelectItem value="inquiry">Inquiry</SelectItem>
-                <SelectItem value="quote">Quote</SelectItem>
-                <SelectItem value="delivery">Delivery</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-              </SelectContent>
-            </Select>
-
-            <Select v-model="activityTypeFilter" class="form-xs w-full sm:w-32">
-              <SelectTrigger>
-                <SelectValue placeholder="Type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Types</SelectItem>
-                <SelectItem value="email">Email</SelectItem>
-                <SelectItem value="call">Call</SelectItem>
-                <SelectItem value="meeting">Meeting</SelectItem>
-                <SelectItem value="note">Note</SelectItem>
-                <SelectItem value="task">Task</SelectItem>
-              </SelectContent>
-            </Select>
-
-            <Select v-model="ownerFilter" class="form-xs w-full sm:w-32">
-              <SelectTrigger>
-                <SelectValue placeholder="Owner" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Users</SelectItem>
-                <SelectItem value="USER-001">Anna Andersson</SelectItem>
-                <SelectItem value="USER-002">Erik Eriksson</SelectItem>
-                <SelectItem value="USER-003">Maria Johansson</SelectItem>
-                <SelectItem value="USER-004">Lars Larsson</SelectItem>
-                <SelectItem value="USER-005">Sara Nilsson</SelectItem>
-                <SelectItem value="USER-006">Johan Petersson</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-      </template>
-
       <template #actions="{ item }">
         <div class="flex items-center gap-2">
           <Button variant="ghost" size="sm" @click="handleEdit(item.activityId)">
@@ -103,15 +41,11 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { Edit, Plus, Trash2 } from 'lucide-vue-next';
-import StandardHeader from '@/components/layout/StandardHeader.vue';
 import ListPage from '@/components/templates/ListPage.vue';
 import { Button } from '@/ui/button';
-import { Input } from '@/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/ui/select';
 import { useActivityService } from '@/composables/useActivityService';
-import { useSearchDebounce } from '@/composables/useDebounce';
 import type { Activity } from '@/types/domain';
-import type { ActionButton, TableColumn } from '@/types/ui';
+import type { ActionButton, Filter, TableColumn } from '@/types/ui';
 
 const router = useRouter();
 const {
@@ -140,8 +74,63 @@ const addActions = computed<ActionButton[]>(() => [
   },
 ]);
 
-// Debounced search
-const { searchQuery, debouncedSearchQuery, isSearching } = useSearchDebounce('', 500);
+// Search state
+const searchQuery = ref('');
+
+// Filter configuration for ViewControls
+const filterOptions = computed<Filter[]>(() => [
+  {
+    key: 'status',
+    label: 'Status',
+    placeholder: 'All Status',
+    modelValue: statusFilter.value,
+    onChange: (value: string) => {
+      statusFilter.value = value;
+    },
+    options: [
+      { value: 'all', label: 'All Status' },
+      { value: 'inquiry', label: 'Inquiry' },
+      { value: 'quote', label: 'Quote' },
+      { value: 'delivery', label: 'Delivery' },
+      { value: 'completed', label: 'Completed' },
+    ],
+  },
+  {
+    key: 'activityType',
+    label: 'Type',
+    placeholder: 'All Types',
+    modelValue: activityTypeFilter.value,
+    onChange: (value: string) => {
+      activityTypeFilter.value = value;
+    },
+    options: [
+      { value: 'all', label: 'All Types' },
+      { value: 'email', label: 'Email' },
+      { value: 'call', label: 'Call' },
+      { value: 'meeting', label: 'Meeting' },
+      { value: 'note', label: 'Note' },
+      { value: 'task', label: 'Task' },
+    ],
+  },
+  {
+    key: 'owner',
+    label: 'Owner',
+    placeholder: 'All Users',
+    modelValue: ownerFilter.value,
+    onChange: (value: string) => {
+      ownerFilter.value = value;
+    },
+    options: [
+      { value: 'all', label: 'All Users' },
+      { value: 'USER-001', label: 'Anna Andersson' },
+      { value: 'USER-002', label: 'Erik Eriksson' },
+      { value: 'USER-003', label: 'Maria Johansson' },
+      { value: 'USER-004', label: 'Lars Larsson' },
+      { value: 'USER-005', label: 'Sara Nilsson' },
+      { value: 'USER-006', label: 'Johan Petersson' },
+    ],
+  },
+]);
 
 // Breadcrumb
 const breadcrumbItems = [
@@ -197,27 +186,84 @@ const columns: TableColumn[] = [
   },
 ];
 
+// Client-side filtering for search
+const filteredActivities = computed(() => {
+  let filtered = allActivities.value;
+
+  // Apply search filter
+  if (searchQuery.value) {
+    const searchTerm = searchQuery.value.toLowerCase();
+    filtered = filtered.filter(activity => {
+      // Search in title
+      if (activity.title?.toLowerCase().includes(searchTerm)) {
+        return true;
+      }
+      // Search in description
+      if (activity.description?.toLowerCase().includes(searchTerm)) {
+        return true;
+      }
+      // Search in customer name
+      if (activity.customer?.customerName?.toLowerCase().includes(searchTerm)) {
+        return true;
+      }
+      return false;
+    });
+  }
+
+  // Apply other filters
+  if (statusFilter.value !== 'all') {
+    filtered = filtered.filter(activity => activity.status === statusFilter.value);
+  }
+
+  if (activityTypeFilter.value !== 'all') {
+    filtered = filtered.filter(activity => activity.activityType === activityTypeFilter.value);
+  }
+
+  if (ownerFilter.value !== 'all') {
+    filtered = filtered.filter(activity => activity.ownerUserId === ownerFilter.value);
+  }
+
+  return filtered;
+});
+
 // Computed properties for filtering and pagination
 const activities = computed(() => {
   const start = (currentPage.value - 1) * pageSize.value;
   const end = start + pageSize.value;
-  return allActivities.value.slice(start, end);
+  return filteredActivities.value.slice(start, end);
 });
 
-const totalCount = computed(() => allActivities.value.length);
+const totalCount = computed(() => filteredActivities.value.length);
 
 // Methods
+const handleFilterChange = (payload: { index: number; value: string; filter: Filter }) => {
+  const { filter, value } = payload;
+
+  switch (filter.key) {
+    case 'status':
+      statusFilter.value = value;
+      break;
+    case 'activityType':
+      activityTypeFilter.value = value;
+      break;
+    case 'owner':
+      ownerFilter.value = value;
+      break;
+  }
+
+  // Reset to first page when filters change
+  currentPage.value = 1;
+};
+
 const loadActivities = async () => {
   try {
     loading.value = true;
 
+    // Load all activities (mock service already includes customer data)
+    // We do all filtering client-side for better performance
     const response = await getActivities({
-      page: currentPage.value,
-      pageSize: pageSize.value,
-      search: debouncedSearchQuery.value || undefined,
-      status: statusFilter.value !== 'all' ? statusFilter.value : undefined,
-      activityType: activityTypeFilter.value !== 'all' ? activityTypeFilter.value : undefined,
-      ownerUserId: ownerFilter.value !== 'all' ? ownerFilter.value : undefined,
+      page: 1,
+      pageSize: 1000, // Get all activities
     });
 
     if (response.success && response.data) {
@@ -237,12 +283,8 @@ const loadActivities = async () => {
   }
 };
 
-const handleSearch = () => {
-  // Debounce handles the actual loading
-};
-
 const handleCreate = () => {
-  router.push('/activities/new');
+  router.push('/activities/PROJ-003');
 };
 
 const handleEdit = (activityId: string) => {
@@ -270,13 +312,7 @@ const handleDelete = async (activityId: string) => {
   }
 };
 
-// Watch for filter changes and debounced search
-watch([debouncedSearchQuery, statusFilter, activityTypeFilter, ownerFilter, currentPage, pageSize], () => {
-  loadActivities();
-});
-
-// Provide loading indicator for search
-const showSearchLoading = computed(() => isSearching.value && searchQuery.value.length > 0);
+// No need to watch for filter changes since filtering is done client-side
 
 // Lifecycle
 onMounted(() => {

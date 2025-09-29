@@ -35,7 +35,9 @@ test.describe('Debug Button Issues', () => {
         const tagName = await element.evaluate(el => el.tagName);
         const isVisible = await element.isVisible();
         const textContent = await element.textContent();
-        console.log(`New Activity element ${i + 1}: ${tagName} - "${textContent}" - Visible: ${isVisible}`);
+        console.log(
+          `New Activity element ${i + 1}: ${tagName} - "${textContent}" - Visible: ${isVisible}`
+        );
       }
     }
 
@@ -45,7 +47,9 @@ test.describe('Debug Button Issues', () => {
     console.log(`Form elements found: ${formCount}`);
 
     // Debug: Check for any elements with addActions or similar
-    const actionElements = page.locator('[class*="action"], [class*="button"], [data-testid*="action"]');
+    const actionElements = page.locator(
+      '[class*="action"], [class*="button"], [data-testid*="action"]'
+    );
     const actionCount = await actionElements.count();
     console.log(`Action-related elements found: ${actionCount}`);
 
@@ -53,7 +57,8 @@ test.describe('Debug Button Issues', () => {
     const pageContent = await page.content();
 
     // Look for specific patterns in the HTML
-    const hasViewControls = pageContent.includes('ViewControls') || pageContent.includes('view-controls');
+    const hasViewControls =
+      pageContent.includes('ViewControls') || pageContent.includes('view-controls');
     const hasAddActions = pageContent.includes('addActions') || pageContent.includes('add-actions');
     const hasNewActivity = pageContent.includes('New Activity');
 
@@ -67,7 +72,7 @@ test.describe('Debug Button Issues', () => {
       '[role="button"]:has-text("New Activity")',
       '*:has-text("New Activity")',
       'button',
-      '[class*="btn"]'
+      '[class*="btn"]',
     ];
 
     for (const selector of buttonSelectors) {

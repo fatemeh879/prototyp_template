@@ -180,9 +180,14 @@ export function useActivityStatistics(activities: Ref<Activity[]>) {
 
   const todayActivities = computed(() => {
     const today = new Date().toISOString().split('T')[0];
-    return activities.value.filter(
-      activity => activity.date.startsWith(today) || activity.followUpDate?.startsWith(today)
-    );
+    return activities.value.filter(activity => {
+      // Prioritize followUpDate for "today" filtering
+      if (activity.followUpDate) {
+        return activity.followUpDate.startsWith(today);
+      }
+      // Fallback to activity date if no followUpDate
+      return activity.date.startsWith(today);
+    });
   });
 
   const weekActivities = computed(() => {
@@ -192,12 +197,14 @@ export function useActivityStatistics(activities: Ref<Activity[]>) {
     weekEnd.setDate(weekStart.getDate() + 7);
 
     return activities.value.filter(activity => {
+      // Prioritize followUpDate for "this week" filtering
+      if (activity.followUpDate) {
+        const followUpDate = new Date(activity.followUpDate);
+        return followUpDate >= weekStart && followUpDate < weekEnd;
+      }
+      // Fallback to activity date if no followUpDate
       const activityDate = new Date(activity.date);
-      const followUpDate = activity.followUpDate ? new Date(activity.followUpDate) : null;
-      return (
-        (activityDate >= weekStart && activityDate < weekEnd) ||
-        (followUpDate && followUpDate >= weekStart && followUpDate < weekEnd)
-      );
+      return activityDate >= weekStart && activityDate < weekEnd;
     });
   });
 

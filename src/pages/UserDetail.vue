@@ -260,13 +260,9 @@ const handleDiscard = () => {
 };
 
 const handleBack = () => {
-  if (isMyAccount.value) {
-    // For "My Account", go back to dashboard/home instead of /settings to avoid navigation loop
-    router.push('/home');
-  } else {
-    // For regular user details, go back to login accounts list
-    router.push('/settings/login-accounts');
-  }
+  // Use browser history to go back to previous page
+  // This is more user-friendly as it preserves navigation context
+  router.go(-1);
 };
 
 // Breadcrumbs

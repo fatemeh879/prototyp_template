@@ -1,18 +1,17 @@
 <template>
   <div>
-    <StandardHeader
+    <DetailPage
       :title="isEdit ? 'Edit Activity' : 'New Activity'"
       :breadcrumbs="breadcrumbItems"
-    />
-
-    <DetailPage
       :data="form"
       :main-fields="mainFields"
       :sidebar-fields="sidebarFields"
       :loading="loading"
+      :has-unsaved-changes="hasUnsavedChanges"
       @save="handleSave"
       @cancel="handleCancel"
       @back="handleBack"
+      @discard-changes="handleDiscardChanges"
     >
       <template #main-content>
         <form class="space-y-6" @submit.prevent="handleSave">
@@ -168,6 +167,32 @@
               </SelectContent>
             </Select>
           </div>
+
+          <!-- Owner -->
+          <div>
+            <Label class="label-xs">Owner *</Label>
+            <Select v-model="form.ownerUserId" class="form-xs" :disabled="!canEditOwner" required>
+              <SelectTrigger :class="hasFieldError('ownerUserId') ? 'border-red-500' : ''">
+                <SelectValue placeholder="Select owner..." />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem v-for="user in availableUsers" :key="user.userId" :value="user.userId">
+                  <div class="flex items-center gap-2">
+                    <div class="flex flex-col">
+                      <span>{{ user.name }}</span>
+                      <span class="text-xs text-muted-foreground">{{ user.role }}</span>
+                    </div>
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
+            <p v-if="hasFieldError('ownerUserId')" class="text-caption text-red-600 mt-1">
+              {{ getFieldError('ownerUserId') }}
+            </p>
+            <p v-if="!canEditOwner" class="text-caption text-muted-foreground mt-1">
+              {{ isEdit ? 'Only administrators can change the owner' : 'Auto-assigned to you' }}
+            </p>
+          </div>
         </form>
       </template>
 
@@ -188,6 +213,11 @@
               <div v-if="form.activityType">
                 <span class="font-medium">Type:</span>
                 {{ getActivityTypeLabel(form.activityType) }}
+              </div>
+              <div v-if="selectedOwner">
+                <span class="font-medium">Owner:</span>
+                {{ selectedOwner.name }}
+                <span class="text-xs text-muted-foreground">({{ selectedOwner.role }})</span>
               </div>
             </div>
           </div>
@@ -226,7 +256,6 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { Calendar, CheckSquare, FileText, Mail, Phone } from 'lucide-vue-next';
-import StandardHeader from '@/components/layout/StandardHeader.vue';
 import DetailPage from '@/components/templates/DetailPage.vue';
 import { Button } from '@/ui/button';
 import { Input } from '@/ui/input';
@@ -234,13 +263,15 @@ import { Label } from '@/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/ui/select';
 import { Textarea } from '@/ui/textarea';
 import { useToast } from '@/composables/useToast';
+import { useAuth } from '@/composables/useAuth';
 import { useActivityService } from '@/composables/useActivityService';
 import { activityValidationRules, useSimpleValidation } from '@/composables/useSimpleValidation';
 import type { Activity, CreateActivityRequest, Customer, Quote } from '@/types/domain';
 
 const route = useRoute();
 const router = useRouter();
-const { toast } = useToast();
+const { success: toastSuccess, error: toastError } = useToast();
+const { currentUser } = useAuth();
 const {
   getActivity,
   createActivity,
@@ -258,6 +289,9 @@ const saving = ref(false);
 const customers = ref<Customer[]>([]);
 const quotes = ref<Quote[]>([]);
 const activity = ref<Activity | null>(null);
+const availableUsers = ref<Array<{ userId: string; name: string; email: string; role: string }>>(
+  []
+);
 
 // Validation
 const { errors, isValid, validate, validateField, getFieldError, hasFieldError, clearFieldError } =
@@ -273,6 +307,7 @@ const form = ref<CreateActivityRequest>({
   date: '',
   followUpDate: '',
   status: 'inquiry',
+  ownerUserId: '',
 });
 
 // Computed properties
@@ -291,21 +326,102 @@ const selectedCustomer = computed(() =>
 
 const selectedQuote = computed(() => quotes.value.find(q => q.quoteId === form.value.quoteId));
 
+const selectedOwner = computed(() =>
+  availableUsers.value.find(u => u.userId === form.value.ownerUserId)
+);
+
 const filteredQuotes = computed(() =>
   quotes.value.filter(q => q.customerId === form.value.customerId)
 );
+
+// Role-based access control for owner field
+const canEditOwner = computed(() => {
+  if (!currentUser.value) return false;
+
+  // For new activities, only allow editing if user is admin/manager
+  if (!isEdit.value) {
+    return ['admin', 'manager'].includes(currentUser.value.role);
+  }
+
+  // For existing activities, allow editing if:
+  // 1. User is admin
+  // 2. User is manager
+  // 3. User is the current owner (can reassign to themselves or other users if they have permission)
+  return ['admin', 'manager'].includes(currentUser.value.role);
+});
+
+// Get current user ID for auto-assignment
+const getCurrentUserId = computed(() => {
+  // Map AuthUser.id to activity user format
+  if (currentUser.value) {
+    return `USER-${String(currentUser.value.id).padStart(3, '0')}`;
+  }
+  return 'USER-001'; // Fallback
+});
 
 // DetailPage configuration (empty since we use custom template)
 const mainFields = ref([]);
 const sidebarFields = ref([]);
 
+// Track changes manually for the custom form
+const hasUnsavedChanges = ref(false);
+const originalFormData = ref<any>(null);
+
+// Watch for form changes to enable save button
+watch(
+  form,
+  newForm => {
+    if (originalFormData.value) {
+      // Compare current form with original data
+      hasUnsavedChanges.value = JSON.stringify(newForm) !== JSON.stringify(originalFormData.value);
+    }
+  },
+  { deep: true }
+);
+
 // Methods
+const loadAvailableUsers = async () => {
+  try {
+    // Load activity users from mock data
+    const response = await fetch('/src/assets/data/activity-users.json');
+    const users = await response.json();
+    return users;
+  } catch (error) {
+    console.error('Error loading users:', error);
+    // Return fallback users if loading fails
+    return [
+      {
+        userId: 'USER-001',
+        name: 'Anna Andersson',
+        email: 'anna.andersson@company.com',
+        role: 'user',
+      },
+      {
+        userId: 'USER-002',
+        name: 'Erik Eriksson',
+        email: 'erik.eriksson@company.com',
+        role: 'manager',
+      },
+      {
+        userId: 'USER-004',
+        name: 'Lars Larsson',
+        email: 'lars.larsson@company.com',
+        role: 'admin',
+      },
+    ];
+  }
+};
+
 const loadData = async () => {
   try {
     loading.value = true;
 
-    // Load customers and quotes
-    const [customersResponse, quotesResponse] = await Promise.all([getCustomers(), getQuotes()]);
+    // Load customers, quotes, and users
+    const [customersResponse, quotesResponse, usersResponse] = await Promise.all([
+      getCustomers(),
+      getQuotes(),
+      loadAvailableUsers(),
+    ]);
 
     if (customersResponse.success && customersResponse.data) {
       customers.value = customersResponse.data;
@@ -313,6 +429,10 @@ const loadData = async () => {
 
     if (quotesResponse.success && quotesResponse.data) {
       quotes.value = quotesResponse.data;
+    }
+
+    if (usersResponse) {
+      availableUsers.value = usersResponse;
     }
 
     // Load activity if editing
@@ -332,19 +452,33 @@ const loadData = async () => {
           date: activity.value.date.slice(0, 16), // Format for datetime-local
           followUpDate: activity.value.followUpDate?.slice(0, 16) || '',
           status: activity.value.status,
+          ownerUserId: activity.value.ownerUserId || getCurrentUserId.value,
         };
       } else {
-        toast.error('Activity not found');
+        toastError('Activity not found');
         router.push('/activities');
       }
     } else {
-      // Set default date for new activities
+      // Set default date and owner for new activities
       const now = new Date();
       form.value.date = now.toISOString().slice(0, 16);
+      form.value.ownerUserId = getCurrentUserId.value; // Auto-assign to current user
+
+      // Pre-select customer and quote from query parameters
+      if (route.query.customerId) {
+        form.value.customerId = route.query.customerId as string;
+      }
+      if (route.query.quoteId) {
+        form.value.quoteId = route.query.quoteId as string;
+      }
     }
+
+    // Capture original form data for change detection
+    originalFormData.value = { ...form.value };
+    hasUnsavedChanges.value = false;
   } catch (error) {
     console.error('Error loading data:', error);
-    toast.error('Failed to load data');
+    toastError('Failed to load data');
   } finally {
     loading.value = false;
   }
@@ -363,7 +497,7 @@ const handleSave = async () => {
     // Validate form data
     const isFormValid = validate(formData);
     if (!isFormValid) {
-      toast.error('Please fix the validation errors');
+      toastError('Please fix the validation errors');
       return;
     }
 
@@ -375,16 +509,21 @@ const handleSave = async () => {
     }
 
     if (response.success) {
-      toast.success(
+      toastSuccess(
         isEdit.value ? 'Activity updated successfully' : 'Activity created successfully'
       );
+
+      // Reset unsaved changes after successful save
+      originalFormData.value = { ...form.value };
+      hasUnsavedChanges.value = false;
+
       router.push('/activities');
     } else {
-      toast.error('Failed to save activity');
+      toastError('Failed to save activity');
     }
   } catch (error) {
     console.error('Error saving activity:', error);
-    toast.error('Failed to save activity');
+    toastError('Failed to save activity');
   } finally {
     saving.value = false;
   }
@@ -396,6 +535,14 @@ const handleCancel = () => {
 
 const handleBack = () => {
   router.push('/activities');
+};
+
+const handleDiscardChanges = () => {
+  if (originalFormData.value) {
+    // Restore original form data
+    form.value = { ...originalFormData.value };
+    hasUnsavedChanges.value = false;
+  }
 };
 
 const getActivityTypeLabel = (type: string): string => {

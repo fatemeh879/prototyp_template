@@ -17,10 +17,23 @@ const PageBuilder = () => import('@/pages/PageBuilder.vue');
 // Dashboard
 const Dashboard = () => import('@/pages/Dashboard.vue');
 
-// Activity Management
+// Project Management (formerly Activity Management)
 const ActivityDashboard = () => import('@/pages/ActivityDashboard.vue');
-const ActivityList = () => import('@/pages/ActivityList.vue');
+const ProjectList = () => import('@/pages/ProjectList.vue');
+const ProjectDetail = () => import('@/pages/ProjectDetail.vue');
+const CreateProject = () => import('@/pages/CreateProject.vue');
+const EditProject = () => import('@/pages/EditProject.vue');
+const CreateTask = () => import('@/pages/CreateTask.vue');
+const EditTask = () => import('@/pages/EditTask.vue');
+const TaskDetailPage = () => import('@/pages/TaskDetailPage.vue');
 const ActivityForm = () => import('@/pages/ActivityForm.vue');
+
+// Customer & Quote Management
+const CustomerList = () => import('@/pages/CustomerList.vue');
+const QuoteList = () => import('@/pages/QuoteList.vue');
+
+// Settings
+const SettingsOverview = () => import('@/pages/SettingsOverview.vue');
 
 // Auth routes
 export const authRoutes: RouteRecordRaw[] = [
@@ -37,7 +50,7 @@ export const settingsRoutes: RouteRecordRaw[] = [
   {
     path: '/settings',
     name: 'settings',
-    component: UserDetail,
+    component: SettingsOverview,
   },
   {
     path: '/settings/my-account',
@@ -85,12 +98,12 @@ export const homeRoutes: RouteRecordRaw[] = [
   },
 ];
 
-// Activity routes
+// Project routes (formerly Activity routes)
 export const activityRoutes: RouteRecordRaw[] = [
   {
     path: '/activities',
     name: 'activities',
-    component: ActivityList,
+    component: ProjectList,
   },
   {
     path: '/activities/dashboard',
@@ -100,12 +113,51 @@ export const activityRoutes: RouteRecordRaw[] = [
   {
     path: '/activities/new',
     name: 'activities-new',
-    component: ActivityForm,
+    component: CreateProject,
   },
   {
-    path: '/activities/:id',
-    name: 'activities-edit',
-    component: ActivityForm,
+    path: '/activities/:projectId',
+    name: 'project-detail',
+    component: () => import('@/pages/ProjectTaskDetailPage.vue'),
+    props: true,
+  },
+  {
+    path: '/activities/:projectId/edit',
+    name: 'project-edit',
+    component: EditProject,
+    props: true,
+  },
+  {
+    path: '/activities/:projectId/tasks/new',
+    name: 'task-new',
+    component: CreateTask,
+    props: true,
+  },
+  {
+    path: '/activities/:projectId/tasks/:taskId/edit',
+    name: 'task-edit',
+    component: TaskDetailPage,
+    props: true,
+  },
+  {
+    path: '/tasks/:taskId',
+    name: 'task-detail',
+    component: TaskDetailPage,
+    props: true,
+  },
+];
+
+// Customer and Quote routes
+export const customerQuoteRoutes: RouteRecordRaw[] = [
+  {
+    path: '/customers',
+    name: 'customers',
+    component: CustomerList,
+  },
+  {
+    path: '/quotes',
+    name: 'quotes',
+    component: QuoteList,
   },
 ];
 
@@ -119,7 +171,17 @@ export const developmentRoutes: RouteRecordRaw[] = [
   {
     path: '/page-builder',
     name: 'page-builder',
-    component: PageBuilder,
+    component: () => import('@/pages/ComplexDetailPageDemo.vue'),
+  },
+  {
+    path: '/page-management',
+    name: 'page-management',
+    component: () => import('@/pages/PageManagement.vue'),
+  },
+  {
+    path: '/auth/callback',
+    name: 'visma-callback',
+    component: () => import('@/pages/VismaCallback.vue'),
   },
 ];
 
@@ -143,6 +205,7 @@ export const allRoutes: RouteRecordRaw[] = [
   ...authRoutes,
   ...homeRoutes,
   ...activityRoutes,
+  ...customerQuoteRoutes,
   ...settingsRoutes,
   ...developmentRoutes,
 ];

@@ -2,7 +2,8 @@
 
 ### 0. Sammanfattning
 
-- Syfte: Ett minimalt system för att komplettera Visma.net genom att spåra kundrelaterade aktiviteter, offerter och leveranser
+- Syfte: Ett minimalt system för att komplettera Visma.net genom att spåra
+  kundrelaterade aktiviteter, offerter och leveranser
 - Primära användare: Säljare, projekt-/leveransansvariga, orderhanterare
 - Viktigaste målen:
   - Hantera pågående diskussioner med befintliga kunder
@@ -18,7 +19,8 @@
 
 ### 2. Funktionella krav
 
-- REQ-101: Skapa ny aktivitet kopplad till kund och valfri offert — acceptance criteria:
+- REQ-101: Skapa ny aktivitet kopplad till kund och valfri offert — acceptance
+  criteria:
   - [ ] Välj kund från Visma.net-lista
   - [ ] Välj aktivitetstyp (Email, Call, Meeting, Note, Task)
   - [ ] Ange datum och uppföljningsdatum
@@ -47,9 +49,11 @@
 
 ### 3. Icke-funktionella krav
 
-- REQ-201: Prestanda — Listor ska laddas under 1 sekund för upp till 10 000 aktiviteter
+- REQ-201: Prestanda — Listor ska laddas under 1 sekund för upp till 10 000
+  aktiviteter
 - REQ-202: Säkerhet — Rollbaserad åtkomst (User = skapa/äga, Admin = alla)
-- REQ-203: Användbarhet — Minimalt och intuitivt gränssnitt optimerat för hastighet
+- REQ-203: Användbarhet — Minimalt och intuitivt gränssnitt optimerat för
+  hastighet
 - REQ-204: Skalbarhet — Ska möjliggöra Outlook-integration i fas 2
 
 ### 4. Data och domän
@@ -57,7 +61,8 @@
 - Entiteter:
   - Customer (från Visma.net): CustomerId, CustomerName, CustomerNumber
   - Quote (från Visma.net): QuoteId, QuoteNumber, CustomerId
-  - Activity: ActivityId, CustomerId, QuoteId?, ActivityType, Title, Description?, Date, FollowUpDate, OwnerUserId, Status
+  - Activity: ActivityId, CustomerId, QuoteId?, ActivityType, Title,
+    Description?, Date, FollowUpDate, OwnerUserId, Status
   - User: UserId, Name, Email, Role
 
 - Relationer:

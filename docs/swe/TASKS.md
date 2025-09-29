@@ -101,7 +101,8 @@
   - [x] activities.json med 20+ testaktiviteter
   - [x] activity-users.json med olika roller
 - [x] TASK-003: Definiera API-kontrakt (REQ-104, M1)
-  - [x] Aktivitets-endpoints (/activities, /activities/kanban, /activities/tasks)
+  - [x] Aktivitets-endpoints (/activities, /activities/kanban,
+        /activities/tasks)
   - [x] Kund-endpoints för Visma-integration
   - [x] Offert-endpoints för Visma-integration
   - [x] Dokumentera request/response-format
@@ -150,7 +151,8 @@
 - [x] BUGFIX: Lösning av komponentfel (M2)
   - [x] Fixat saknade required props i ActivityList
   - [x] Rensade Vite-cache från gamla @dnd-kit-beroenden
-  - [x] Korrigerat ListPage prop-bindningar (title, totalItems, currentPage, itemsPerPage)
+  - [x] Korrigerat ListPage prop-bindningar (title, totalItems, currentPage,
+        itemsPerPage)
   - [x] Lagt till korrekt pagination-hantering
 - [x] TASK-013: UI/UX-polish och responsiv design (REQ-203, M3)
   - [x] Responsiv Kanban för mobil med tabs-interface
@@ -189,29 +191,35 @@
   - [x] Tagit bort /activities/new route från router
   - [x] Integrerat utbyggbart formulär i aktivitetslistan
   - [x] Lagt till toggle-funktionalitet för att visa/dölja formulär
-  - [x] Implementerat komplett formulär med kund-, typ-, titel-, beskrivning- och datumfält
+  - [x] Implementerat komplett formulär med kund-, typ-, titel-, beskrivning-
+        och datumfält
   - [x] Uppdaterat navigation för att använda inline-formulär istället
   - [x] Tagit bort "New Activity"-navigationsitem från sidebar
 - [x] TASK-019: Använd ListPage addActions prop (REQ-101, M2)
   - [x] Ersatt custom New Activity-knapp med ListPage addActions prop
   - [x] Behållit inline-formulär funktionalitet med addActions integration
-  - [x] Implementerat navigation till detaljsida efter att ha skapat ny aktivitet
+  - [x] Implementerat navigation till detaljsida efter att ha skapat ny
+        aktivitet
   - [x] Uppdaterat ActionButton-typer för korrekt TypeScript-stöd
   - [x] Integrerat med ViewControls-komponentens addActions-system
 
 ### Relevanta filer
 
 #### ✅ Skapade komponenter och sidor
+
 - `src/pages/ActivityDashboard.vue` - Huvuddashboard med statistik och Kanban
 - `src/pages/ActivityList.vue` - Lista med sök och filter
 - `src/pages/ActivityForm.vue` - Formulär för skapa/redigera aktiviteter
-- `src/components/features/activities/ActivityKanbanBoard.vue` - Grundläggande Kanban
-- `src/components/features/activities/ActivityKanbanBoardVue.vue` - Vue drag-and-drop Kanban
+- `src/components/features/activities/ActivityKanbanBoard.vue` - Grundläggande
+  Kanban
+- `src/components/features/activities/ActivityKanbanBoardVue.vue` - Vue
+  drag-and-drop Kanban
 - `src/components/features/activities/ActivityKanbanCard.vue` - Kanban-kort
 - `src/components/features/activities/ActivityTaskList.vue` - Uppgiftslista
 - `src/components/features/activities/ActivityStatCard.vue` - Statistikkort
 
 #### ✅ API och tjänster
+
 - `src/api/services/activity.service.ts` - Aktivitetstjänst med BaseService
 - `src/api/services/customer.service.ts` - Kundtjänst för Visma-integration
 - `src/api/services/quote.service.ts` - Offerttjänst för Visma-integration
@@ -219,12 +227,14 @@
 - `src/api/services/activity-service-factory.ts` - Tjänstefabrik
 
 #### ✅ Composables och verktyg
+
 - `src/composables/useActivityService.ts` - Aktivitetstjänst-composable
 - `src/composables/useActivityStatistics.ts` - Statistik-composable
 - `src/composables/useSimpleValidation.ts` - Validering utan externa beroenden
 - `src/composables/useDebounce.ts` - Debounce-funktionalitet och sök-optimering
 
 #### ✅ Typer och mockdata
+
 - `src/types/domain/entities.ts` - Utökad med Activity, Customer, Quote
 - `src/types/domain/enums.ts` - Utökad med ActivityType, ActivityStatus
 - `src/assets/data/customers.json` - 20 testkunder
@@ -233,6 +243,7 @@
 - `src/assets/data/activity-users.json` - 6 testanvändare
 
 #### ✅ Routing och navigation
+
 - `src/router/routes.ts` - Utökad med aktivitetsrutter
 - `src/router/navigation.ts` - Utökad med aktivitetsnavigation
 
@@ -240,7 +251,8 @@
 
 - ✅ Funktion exekverar utan fel och följer `API_CONTRACT.md`
 - ✅ UI matchar shared-mall och designregler (textstorlekar, höjder, states)
-- ✅ Sidor som använder `DetailPage.vue` använder shadcn-komponenter med `form-xs`/`label-xs`
+- ✅ Sidor som använder `DetailPage.vue` använder shadcn-komponenter med
+  `form-xs`/`label-xs`
 - ✅ Kanban drag-and-drop fungerar smidigt med @dnd-kit
 - ✅ Debounced sök för bättre prestanda
 - ✅ Responsiv design fungerar på desktop, tablet och mobil

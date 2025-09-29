@@ -323,6 +323,15 @@
             variant="outline"
             size="sm"
             :disabled="canvasItems.length === 0"
+            @click="showSaveDialog"
+          >
+            Save Page
+          </Button>
+          <Button variant="outline" size="sm" @click="showLoadDialog">Load Page</Button>
+          <Button
+            variant="outline"
+            size="sm"
+            :disabled="canvasItems.length === 0"
             @click="clearCanvas"
           >
             Clear All
@@ -333,11 +342,137 @@
             :disabled="canvasItems.length === 0"
             @click="exportLayout"
           >
-            Export Layout
+            Export JSON
           </Button>
         </div>
       </div>
     </div>
+
+    <!-- Save Page Dialog -->
+    <Dialog v-model:open="showSaveDialogState">
+      <DialogContent class="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{{ currentPageId ? 'Update Page' : 'Save Page' }}</DialogTitle>
+          <DialogDescription>
+            {{
+              currentPageId
+                ? 'Update your page with the current layout'
+                : 'Save your current layout as a new page'
+            }}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div class="space-y-4">
+          <div>
+            <Label for="page-name" class="text-form-label">Page Name *</Label>
+            <Input
+              id="page-name"
+              v-model="saveForm.name"
+              placeholder="Enter page name"
+              class="form-xs"
+              required
+            />
+          </div>
+
+          <div>
+            <Label for="page-description" class="text-form-label">Description</Label>
+            <Textarea
+              id="page-description"
+              v-model="saveForm.description"
+              placeholder="Optional description"
+              class="form-xs"
+              rows="3"
+            />
+          </div>
+
+          <div>
+            <Label for="page-category" class="text-form-label">Category</Label>
+            <Select v-model="saveForm.category">
+              <SelectTrigger class="form-xs">
+                <SelectValue placeholder="Select category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="landing">Landing Page</SelectItem>
+                <SelectItem value="dashboard">Dashboard</SelectItem>
+                <SelectItem value="form">Form</SelectItem>
+                <SelectItem value="list">List Page</SelectItem>
+                <SelectItem value="detail">Detail Page</SelectItem>
+                <SelectItem value="settings">Settings</SelectItem>
+                <SelectItem value="admin">Admin</SelectItem>
+                <SelectItem value="marketing">Marketing</SelectItem>
+                <SelectItem value="help">Help</SelectItem>
+                <SelectItem value="other">Other</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <Label for="page-tags" class="text-form-label">Tags</Label>
+            <Input
+              id="page-tags"
+              v-model="saveForm.tags"
+              placeholder="Enter tags separated by commas"
+              class="form-xs"
+            />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 mt-6">
+          <Button variant="outline" @click="showSaveDialogState = false">Cancel</Button>
+          <Button :disabled="!saveForm.name.trim() || pageService.saving.value" @click="savePage">
+            {{ pageService.saving.value ? 'Saving...' : currentPageId ? 'Update' : 'Save' }}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+
+    <!-- Load Page Dialog -->
+    <Dialog v-model:open="showLoadDialogState">
+      <DialogContent class="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Load Page</DialogTitle>
+          <DialogDescription>Select a saved page to load into the builder</DialogDescription>
+        </DialogHeader>
+
+        <div class="space-y-4">
+          <div v-if="pageService.loading.value" class="text-center py-4">
+            <div class="text-muted-foreground">Loading pages...</div>
+          </div>
+
+          <div v-else-if="availablePages.length === 0" class="text-center py-4">
+            <div class="text-muted-foreground">No saved pages found</div>
+          </div>
+
+          <div v-else class="space-y-2">
+            <div
+              v-for="page in availablePages"
+              :key="page.id"
+              class="flex items-center space-x-3 p-3 rounded-lg border cursor-pointer hover:bg-accent"
+              :class="{ 'bg-accent': selectedPageToLoad === page.id }"
+              @click="selectedPageToLoad = page.id"
+            >
+              <input v-model="selectedPageToLoad" type="radio" :value="page.id" class="w-4 h-4" />
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-medium">{{ page.name }}</div>
+                <div class="text-xs text-muted-foreground">
+                  {{ page.description || 'No description' }}
+                </div>
+                <div class="text-xs text-muted-foreground mt-1">
+                  {{ page.category }} • {{ page.status }} •
+                  {{ page.layout.components.length }} components
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 mt-6">
+          <Button variant="outline" @click="showLoadDialogState = false">Cancel</Button>
+          <Button variant="outline" @click="createNewPage">New Page</Button>
+          <Button :disabled="!selectedPageToLoad" @click="loadPage">Load Page</Button>
+        </div>
+      </DialogContent>
+    </Dialog>
   </div>
 </template>
 
@@ -347,6 +482,20 @@ import StandardHeader from '@/components/layout/StandardHeader.vue';
 import { Button } from '@/ui/button';
 import { Switch } from '@/ui/switch';
 import { Slider } from '@/ui/slider';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/ui/dialog';
+import { Input } from '@/ui/input';
+import { Label } from '@/ui/label';
+import { Textarea } from '@/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/ui/select';
+import { usePageService } from '@/composables/usePageService';
+import type { CreatePageRequest, LayoutComponent, Page, PageLayout } from '@/types/domain';
 
 interface StoryComponent {
   id: string;
@@ -405,6 +554,24 @@ const dropOffset = { x: 50, y: 25 } as const;
 // Interactive controls state
 const gridSizeModel = ref<number[]>([gridSize.value]);
 const isSnapOverride = ref(false); // Hold Alt to temporarily disable snapping
+
+// Page service and save/load functionality
+const pageService = usePageService();
+const showSaveDialogState = ref(false);
+const showLoadDialogState = ref(false);
+const currentPageId = ref<string | null>(null);
+
+// Save dialog form
+const saveForm = ref({
+  name: '',
+  description: '',
+  category: 'other',
+  tags: '',
+});
+
+// Load dialog state
+const availablePages = ref<Page[]>([]);
+const selectedPageToLoad = ref<string | null>(null);
 
 watch(gridSizeModel, val => {
   if (Array.isArray(val) && typeof val[0] === 'number') {
@@ -692,6 +859,138 @@ const handleCanvasDragOver = (event: DragEvent) => {
 
   const snapped = snapPositionToGrid({ x, y });
   hoverSnapPos.value = { x: Math.max(0, snapped.x), y: Math.max(0, snapped.y) };
+};
+
+// Save/Load functionality
+const showSaveDialog = () => {
+  // Pre-fill form if we're editing an existing page
+  if (currentPageId.value && pageService.currentPage.value) {
+    const page = pageService.currentPage.value;
+    saveForm.value = {
+      name: page.name,
+      description: page.description || '',
+      category: page.category || 'other',
+      tags: page.tags?.join(', ') || '',
+    };
+  } else {
+    // Clear form for new page
+    saveForm.value = {
+      name: '',
+      description: '',
+      category: 'other',
+      tags: '',
+    };
+  }
+  showSaveDialogState.value = true;
+};
+
+const showLoadDialog = async () => {
+  // Load available pages
+  await pageService.loadPages();
+  availablePages.value = pageService.pages.value;
+  selectedPageToLoad.value = null;
+  showLoadDialogState.value = true;
+};
+
+const savePage = async () => {
+  if (!saveForm.value.name.trim()) {
+    return; // Form validation should handle this
+  }
+
+  // Convert canvas items to layout components
+  const layoutComponents: LayoutComponent[] = canvasItems.value.map(item => ({
+    id: item.id,
+    storyId: item.storyId,
+    componentName: item.component.name || 'Unknown',
+    variationName: 'Default', // Could be extracted from storyId
+    position: item.position,
+    args: item.args,
+  }));
+
+  const layout: PageLayout = {
+    version: '1.0',
+    gridSize: gridSize.value,
+    snapToGrid: snapToGrid.value,
+    components: layoutComponents,
+    metadata: {
+      canvasSize: canvasRef.value
+        ? {
+            width: canvasRef.value.clientWidth,
+            height: canvasRef.value.clientHeight,
+          }
+        : undefined,
+    },
+  };
+
+  const request: CreatePageRequest = {
+    name: saveForm.value.name.trim(),
+    description: saveForm.value.description.trim() || undefined,
+    layout,
+    category: saveForm.value.category,
+    tags: saveForm.value.tags
+      ? saveForm.value.tags
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean)
+      : undefined,
+    status: 'draft',
+  };
+
+  let result: Page | null;
+
+  if (currentPageId.value) {
+    // Update existing page
+    result = await pageService.updatePage(currentPageId.value, request);
+  } else {
+    // Create new page
+    result = await pageService.createPage(request);
+  }
+
+  if (result) {
+    currentPageId.value = result.id;
+    showSaveDialogState.value = false;
+  }
+};
+
+const loadPage = async () => {
+  if (!selectedPageToLoad.value) return;
+
+  const page = await pageService.loadPage(selectedPageToLoad.value);
+  if (!page) return;
+
+  // Clear current canvas
+  clearCanvas();
+
+  // Load page data
+  currentPageId.value = page.id;
+  gridSize.value = page.layout.gridSize || 20;
+  snapToGrid.value = page.layout.snapToGrid ?? true;
+
+  // Convert layout components back to canvas items
+  const newCanvasItems: CanvasItem[] = [];
+
+  for (const layoutComp of page.layout.components) {
+    // Find the story component
+    const story = stories.value.find(s => s.id === layoutComp.storyId);
+    if (story) {
+      newCanvasItems.push({
+        id: layoutComp.id,
+        storyId: layoutComp.storyId,
+        component: story.component,
+        args: layoutComp.args,
+        position: layoutComp.position,
+        selected: false,
+      });
+    }
+  }
+
+  canvasItems.value = newCanvasItems;
+  showLoadDialogState.value = false;
+};
+
+const createNewPage = () => {
+  currentPageId.value = null;
+  clearCanvas();
 };
 
 onMounted(() => {

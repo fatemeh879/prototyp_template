@@ -202,4 +202,9 @@ export const activityValidationRules: ValidationRules = {
       return true;
     },
   ],
+
+  ownerUserId: [
+    validationRules.required('Please select an owner'),
+    validationRules.pattern(/^USER-\d+$/, 'Invalid owner ID format'),
+  ],
 };

@@ -1,0 +1,237 @@
+[
+  {
+    "id": "page-1",
+    "name": "Homepage Layout",
+    "description": "A modern homepage layout with hero section, features, and call-to-action",
+    "slug": "homepage-layout",
+    "layout": {
+      "version": "1.0",
+      "gridSize": 20,
+      "snapToGrid": true,
+      "components": [
+        {
+          "id": "comp-1",
+          "storyId": "Button--Primary",
+          "componentName": "Button",
+          "variationName": "Primary",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "args": {
+            "children": "Get Started",
+            "size": "lg"
+          }
+        },
+        {
+          "id": "comp-2",
+          "storyId": "Card--Default",
+          "componentName": "Card",
+          "variationName": "Default",
+          "position": {
+            "x": 300,
+            "y": 100
+          },
+          "args": {
+            "title": "Welcome Card",
+            "description": "This is a sample card component"
+          }
+        }
+      ],
+      "metadata": {
+        "canvasSize": {
+          "width": 1200,
+          "height": 800
+        },
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "status": "published",
+    "category": "landing",
+    "tags": [
+      "homepage",
+      "marketing",
+      "hero"
+    ],
+    "createdAt": "2025-01-15T10:00:00Z",
+    "updatedAt": "2025-01-15T14:30:00Z",
+    "createdBy": "user-1",
+    "updatedBy": "user-1",
+    "meta": {
+      "title": "Modern Homepage Layout",
+      "description": "A responsive homepage layout with modern components",
+      "keywords": [
+        "homepage",
+        "landing",
+        "modern",
+        "responsive"
+      ]
+    }
+  },
+  {
+    "id": "page-2",
+    "name": "Dashboard Template",
+    "description": "A comprehensive dashboard layout with charts and widgets",
+    "slug": "dashboard-template",
+    "layout": {
+      "version": "1.0",
+      "gridSize": 20,
+      "snapToGrid": true,
+      "components": [
+        {
+          "id": "comp-3",
+          "storyId": "Card--Default",
+          "componentName": "Card",
+          "variationName": "Default",
+          "position": {
+            "x": 20,
+            "y": 20
+          },
+          "args": {
+            "title": "Total Users",
+            "description": "1,234 active users"
+          }
+        },
+        {
+          "id": "comp-4",
+          "storyId": "Card--Default",
+          "componentName": "Card",
+          "variationName": "Default",
+          "position": {
+            "x": 280,
+            "y": 20
+          },
+          "args": {
+            "title": "Revenue",
+            "description": "$45,678 this month"
+          }
+        },
+        {
+          "id": "comp-5",
+          "storyId": "Button--Secondary",
+          "componentName": "Button",
+          "variationName": "Secondary",
+          "position": {
+            "x": 540,
+            "y": 20
+          },
+          "args": {
+            "children": "Export Data",
+            "variant": "outline"
+          }
+        }
+      ],
+      "metadata": {
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "backgroundColor": "#f8fafc"
+      }
+    },
+    "status": "draft",
+    "category": "dashboard",
+    "tags": [
+      "dashboard",
+      "analytics",
+      "widgets"
+    ],
+    "createdAt": "2025-01-16T09:15:00Z",
+    "updatedAt": "2025-01-16T16:45:00Z",
+    "createdBy": "user-2",
+    "updatedBy": "user-2",
+    "meta": {
+      "title": "Analytics Dashboard",
+      "description": "Comprehensive dashboard for data visualization",
+      "keywords": [
+        "dashboard",
+        "analytics",
+        "charts",
+        "widgets"
+      ]
+    }
+  },
+  {
+    "id": "page-3",
+    "name": "Contact Form",
+    "description": "A simple contact form layout with validation",
+    "slug": "contact-form",
+    "layout": {
+      "version": "1.0",
+      "gridSize": 20,
+      "snapToGrid": true,
+      "components": [
+        {
+          "id": "comp-6",
+          "storyId": "Input--Default",
+          "componentName": "Input",
+          "variationName": "Default",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "args": {
+            "placeholder": "Your Name",
+            "type": "text"
+          }
+        },
+        {
+          "id": "comp-7",
+          "storyId": "Input--Default",
+          "componentName": "Input",
+          "variationName": "Default",
+          "position": {
+            "x": 100,
+            "y": 160
+          },
+          "args": {
+            "placeholder": "Your Email",
+            "type": "email"
+          }
+        },
+        {
+          "id": "comp-8",
+          "storyId": "Button--Primary",
+          "componentName": "Button",
+          "variationName": "Primary",
+          "position": {
+            "x": 100,
+            "y": 220
+          },
+          "args": {
+            "children": "Send Message",
+            "type": "submit"
+          }
+        }
+      ],
+      "metadata": {
+        "canvasSize": {
+          "width": 800,
+          "height": 600
+        },
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "status": "published",
+    "category": "form",
+    "tags": [
+      "contact",
+      "form",
+      "validation"
+    ],
+    "createdAt": "2025-01-14T14:20:00Z",
+    "updatedAt": "2025-01-14T15:10:00Z",
+    "createdBy": "user-1",
+    "updatedBy": "user-1",
+    "meta": {
+      "title": "Contact Us Form",
+      "description": "Simple and effective contact form",
+      "keywords": [
+        "contact",
+        "form",
+        "communication"
+      ]
+    }
+  }
+]
+

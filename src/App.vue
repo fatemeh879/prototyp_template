@@ -62,7 +62,7 @@ const sidebarUser = computed<SidebarUser | undefined>(() => {
 
       <!-- Main Content Area -->
       <main class="flex-1 overflow-auto bg-background">
-        <RouterView />
+        <RouterView :key="$route.fullPath" />
       </main>
 
       <!-- Toast Container -->
@@ -71,7 +71,7 @@ const sidebarUser = computed<SidebarUser | undefined>(() => {
 
     <!-- Login Layout -->
     <div v-else class="h-screen bg-background">
-      <RouterView />
+      <RouterView :key="$route.fullPath" />
       <ToastContainer />
     </div>
   </ErrorBoundary>

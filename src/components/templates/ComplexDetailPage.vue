@@ -247,20 +247,20 @@ const getSelectValue = (key: string): string | number | undefined => {
               Grundläggande information
             </h3>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 p-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
               <div v-for="field in mainFields" :key="field.key" class="space-y-1">
                 <Label class="text-form-label">{{ field.label }}</Label>
                 <Input
                   v-if="field.type === 'text'"
                   :model-value="getFieldModelValue(field.key)"
-                  :readonly="readonly"
+                  :readonly="readonly || field.readonly"
                   class="form-xs"
                   @update:model-value="setLocalAndEmit(field.key, $event)"
                 />
                 <Input
                   v-else-if="field.type === 'number'"
                   :model-value="getFieldModelValue(field.key)"
-                  :readonly="readonly"
+                  :readonly="readonly || field.readonly"
                   type="number"
                   class="form-xs"
                   @update:model-value="setLocalAndEmit(field.key, $event)"
@@ -268,7 +268,7 @@ const getSelectValue = (key: string): string | number | undefined => {
                 <Input
                   v-else-if="field.type === 'date'"
                   :model-value="getFieldModelValue(field.key)"
-                  :readonly="readonly"
+                  :readonly="readonly || field.readonly"
                   type="date"
                   class="form-xs"
                   @update:model-value="setLocalAndEmit(field.key, $event)"
@@ -276,13 +276,13 @@ const getSelectValue = (key: string): string | number | undefined => {
                 <Textarea
                   v-else-if="field.type === 'textarea'"
                   :model-value="getFieldModelValue(field.key)"
-                  :readonly="readonly"
+                  :readonly="readonly || field.readonly"
                   rows="3"
                   class="text-form-input resize-none"
                   @update:model-value="setLocalAndEmit(field.key, $event)"
                 />
                 <Select
-                  v-else-if="field.type === 'select'"
+                  v-else-if="field.type === 'select' && !field.readonly"
                   :model-value="getSelectValue(field.key)"
                   :disabled="readonly"
                   @update:model-value="v => setLocalAndEmit(field.key, v)"
@@ -300,6 +300,15 @@ const getSelectValue = (key: string): string | number | undefined => {
                     </SelectItem>
                   </SelectContent>
                 </Select>
+                <Input
+                  v-else-if="field.type === 'select' && field.readonly"
+                  :model-value="
+                    field.options?.find(opt => opt.value === getSelectValue(field.key))?.label ||
+                    getFieldModelValue(field.key)
+                  "
+                  readonly
+                  class="form-xs"
+                />
               </div>
             </div>
           </div>

@@ -100,17 +100,69 @@ export interface CompanySettings {
 // Customer Activity & Delivery Tracking System Entities
 
 export interface Customer {
-  customerId: string;
-  customerName: string;
-  customerNumber: string;
+  // Visma API fields
+  internalId: number;
+  id: string; // Customer ID (10001, 10002, etc.)
+  name: string; // Customer name
+  currencyId: string; // Currency (SEK, EUR, etc.)
+  customerClassId: string; // Customer class
+  defaultLocation: {
+    id: string;
+    name: string;
+    internalId: number;
+    countryId: string;
+    taxRegistrationId?: string;
+    corporateId?: string;
+  };
+  addressLine1?: string;
+  addressLine2?: string;
+  postalCode?: string;
+  city?: string;
+  country: string;
+  status: string; // "A" for Active, etc.
+  exportType: string; // "DOMESTIC", "EU", etc.
+  email?: string;
+  phone?: string;
+
+  // Legacy/compatibility fields
+  customerId: string; // Maps to 'id'
+  customerName: string; // Maps to 'name'
+  customerNumber: string; // Maps to 'id'
   syncedAt?: string;
 }
 
 export interface Quote {
+  // Basic identifiers
   quoteId: string;
   quoteNumber: string;
   customerId: string;
   syncedAt?: string;
+
+  // Enhanced Visma API fields
+  internalId?: number;
+  orderNbr: string;
+  orderType: string; // "Quote", "Blanket Order", etc.
+  customerID: string;
+  customerName: string;
+
+  // Financial information
+  orderTotal: number;
+  currency: string;
+  terms?: string; // Payment terms like "Net 30"
+
+  // Dates
+  date: string; // Quote date
+  requestedOn?: string; // Requested/due date
+  validUntil?: string; // Quote expiry date
+  lastModifiedDateTime?: string;
+
+  // Business details
+  description?: string;
+  status: string; // "Active", "Expired", "Rejected", etc.
+  priority?: string; // "Low", "High", "Normal"
+  salesPerson?: string;
+  branch?: string;
+  project?: string; // Associated project code
 }
 
 export interface Activity {
@@ -150,6 +202,7 @@ export interface CreateActivityRequest {
   date: string;
   followUpDate?: string | null;
   status?: ActivityStatus;
+  ownerUserId: string;
 }
 
 export interface UpdateActivityRequest {
@@ -161,6 +214,7 @@ export interface UpdateActivityRequest {
   date?: string;
   followUpDate?: string | null;
   status?: ActivityStatus;
+  ownerUserId?: string;
 }
 
 // Kanban board response type
@@ -187,3 +241,74 @@ export interface SyncResponse {
   synced: number;
   errors: string[];
 }
+
+// Project and Task entities for dashboard restructuring
+export interface Project {
+  projectId: string;
+  customerId: string;
+  quoteId?: string | null;
+  projectName: string;
+  description?: string | null;
+  status: ActivityStatus;
+  startDate?: string | null;
+  estimatedEndDate?: string | null;
+  ownerUserId: string;
+  createdAt: string;
+  updatedAt: string;
+  // Populated relations
+  customer?: Customer;
+  quote?: Quote | null;
+  owner?: ActivityUser;
+  tasks?: Task[];
+}
+
+export interface Task {
+  taskId: string;
+  projectId: string;
+  activityId?: string | null;
+  taskName: string;
+  description?: string | null;
+  taskType: ActivityType;
+  priority: TaskPriority;
+  status: ActivityStatus;
+  assigneeUserId: string;
+  dueDate?: string | null;
+  completedDate?: string | null;
+  createdAt: string;
+  updatedAt: string;
+  // Populated relations
+  project?: Project;
+  assignee?: ActivityUser;
+  activity?: Activity | null;
+}
+
+export enum TaskPriority {
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+  URGENT = 'urgent',
+}
+
+// Project-Task Kanban board response type
+export interface ProjectKanbanData {
+  inquiry: Project[];
+  quote: Project[];
+  delivery: Project[];
+  completed: Project[];
+}
+
+// Page management types - re-export from page.ts
+export type {
+  Page,
+  PageLayout,
+  LayoutComponent,
+  ComponentPosition,
+  ComponentSize,
+  CreatePageRequest,
+  UpdatePageRequest,
+  PageListFilter,
+  PageTemplate,
+  PageStatus,
+  PageCategory,
+  PageCategoryType,
+} from './page';

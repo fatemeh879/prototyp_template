@@ -80,6 +80,144 @@ The `User` type should reflect `src/types/entities.ts` and can be extended with
 `permissionGroup` as in the JSON example under
 `src/assets/data/permissionGroups.json`.
 
+### Projects (`/projects`)
+
+- GET `/projects`
+  - query: `page?, pageSize?, sort?, order?, search?, status?, customerId?, ownerUserId?`
+  - response:
+    ```
+    {
+      data: Project[],
+      pagination: {
+        page: number,
+        pageSize: number,
+        total: number,
+        totalPages: number
+      }
+    }
+    ```
+
+- GET `/projects/:projectId`
+  - query: `include?` (comma-separated: `tasks`, `statistics`, `customer`, `owner`)
+  - response:
+    ```
+    {
+      project: Project,
+      tasks?: Task[],
+      statistics?: {
+        totalTasks: number,
+        todayTasks: number,
+        weekTasks: number,
+        overdueTasks: number
+      }
+    }
+    ```
+
+- POST `/projects`
+  - body:
+    ```
+    {
+      projectName: string,
+      customerId: string,
+      description?: string,
+      startDate?: string,
+      estimatedEndDate?: string,
+      ownerUserId: string,
+      status?: 'inquiry' | 'quote' | 'delivery' | 'completed',
+      quoteId?: string
+    }
+    ```
+  - response: `Project`
+
+- PUT `/projects/:projectId`
+  - body: `Partial<Project>` (any field from POST body)
+  - response: `Project`
+
+- DELETE `/projects/:projectId`
+  - response: `boolean`
+
+- PUT `/projects/:projectId/status`
+  - body: `{ status: 'inquiry' | 'quote' | 'delivery' | 'completed' }`
+  - response: `Project`
+
+- GET `/projects/statistics`
+  - query: `customerId?, dateRange?, ownerUserId?`
+  - response:
+    ```
+    {
+      totalProjects: number,
+      byStatus: { inquiry: number, quote: number, delivery: number, completed: number },
+      byCustomer: Record<string, number>,
+      overallTaskStats: {
+        total: number,
+        completed: number,
+        overdue: number
+      }
+    }
+    ```
+
+### Tasks (`/tasks`)
+
+- GET `/tasks`
+  - query: `page?, pageSize?, sort?, order?, search?, projectId?, status?, priority?, assigneeUserId?, dueDateFrom?, dueDateTo?`
+  - response:
+    ```
+    {
+      data: Task[],
+      pagination: {
+        page: number,
+        pageSize: number,
+        total: number,
+        totalPages: number
+      }
+    }
+    ```
+
+- GET `/tasks/:taskId`
+  - query: `include?` (comma-separated: `project`, `assignee`)
+  - response: `Task`
+
+- POST `/tasks`
+  - body:
+    ```
+    {
+      projectId: string,
+      taskName: string,
+      description?: string,
+      taskType: 'email' | 'call' | 'meeting' | 'note' | 'task',
+      priority: 'low' | 'medium' | 'high' | 'urgent',
+      status?: 'inquiry' | 'quote' | 'delivery' | 'completed',
+      assigneeUserId: string,
+      dueDate?: string,
+      estimatedHours?: number
+    }
+    ```
+  - response: `Task`
+
+- PUT `/tasks/:taskId`
+  - body: `Partial<Task>` (any field from POST body + `completedDate`)
+  - response: `Task`
+
+- DELETE `/tasks/:taskId`
+  - response: `boolean`
+
+- GET `/tasks/statistics`
+  - query: `projectId?, assigneeUserId?, dateRange?`
+  - response:
+    ```
+    {
+      total: number,
+      byStatus: Record<string, number>,
+      byPriority: Record<string, number>,
+      byAssignee: Record<string, number>,
+      overdue: number,
+      dueToday: number,
+      dueThisWeek: number
+    }
+    ```
+
+The `Project` and `Task` types should reflect the interfaces defined in `src/types/domain/entities.ts`.
+
 ### Error format
 
 On error, the API responds with HTTP codes and optional JSON content:
@@ -121,3 +259,64 @@ The frontend maps typed error codes internally (see `HttpClient.getErrorCode`).
 Note: During prototype phase, this is stored via a composable
 (`useCompanySettings`) that protects browser APIs. Backend should implement the
 above contract upon integration.
+
+### Page Management (`/pages`)
+
+- GET `/pages`
+  - query: `page?, pageSize?, status?, category?, search?, tags[], createdBy?`
+  - response:
+    ```
+    {
+      data: Page[],
+      pagination: {
+        page: number,
+        pageSize: number,
+        total: number,
+        totalPages: number
+      }
+    }
+    ```
+
+- GET `/pages/:id`
+  - response: `Page | null`
+
+- GET `/pages/slug/:slug`
+  - response: `Page | null`
+
+- POST `/pages`
+  - body: `CreatePageRequest`
+  - response: `Page`
+
+- PUT `/pages/:id`
+  - body: `Partial<UpdatePageRequest>`
+  - response: `Page`
+
+- DELETE `/pages/:id`
+  - response: `boolean`
+
+- PUT `/pages/:id/publish`
+  - response: `Page`
+
+- PUT `/pages/:id/archive`
+  - response: `Page`
+
+- GET `/pages/templates`
+  - response: `PageTemplate[]`
+
+- GET `/pages/stats`
+  - response:
+    ```
+    {
+      total: number,
+      published: number,
+      draft: number,
+      archived: number,
+      byCategory: Record<string, number>
+    }
+    ```
+
+- GET `/pages/search?q=query`
+  - response: `Page[]`
+
+The `Page` type includes layout data with positioned components from the PageBuilder.
+During prototype phase, pages are stored in `src/assets/data/pages.json`.

@@ -37,6 +37,29 @@ utvecklingsprocess för AI-driven utveckling i MoxMaster-templaten.
 - **Tooltips**: Implementera omedelbart med `@/ui/tooltip`
 - **Toasts**: Använd `useToast` (ToastContainer redan monterad i `App.vue`)
 
+### Sök- och filterkonsistens (Uppdaterad December 2024)
+
+**KRITISKT**: Använd alltid den standardiserade sök- och filterimplementationen för att bibehålla konsistens över applikationen.
+
+- **Sökimplementering**: Använd `ListPage`-komponentens inbyggda sökfunktionalitet via `search-placeholder` och `search-query` props
+- **Filtersystem**: Använd `ViewControls`-komponentens `filters` prop array istället för anpassade filterimplementationer
+- **Layoutmönster**: Sök visas till vänster, filter till höger, allt på samma rad
+- **Styling**: Använd semantiska CSS-klasser (`form-xs`) enligt projektets typografiregler
+- **Tillståndshantering**: Hantera filterändringar genom `@filter-change`-eventet med korrekt nyckel-värde-mappning
+
+**Exempel på implementering**:
+```vue
+<ListPage
+  :search-query="searchQuery"
+  search-placeholder="Sök objekt..."
+  :filters="filterOptions"
+  @update:search-query="searchQuery = $event"
+  @filter-change="handleFilterChange"
+>
+```
+
+**Aldrig**: Skapa anpassade sökinputs eller filterlayouter - använd alltid de etablerade mönstren.
+
 ### Dataflöde och API-koppling
 
 - **Prototyp**: Läs från JSON-filer

@@ -48,9 +48,11 @@ src/
 │   └── features/         # Feature-specific components
 │       ├── auth/         # Authentication components
 │       ├── dashboard/    # Dashboard widgets & charts
+│       ├── projects/     # Project management components
 │       ├── users/        # User management components
 │       ├── permissions/  # Permission management
 │       ├── company/      # Company settings
+│       ├── email/        # Email automation & calendar integration
 │       └── page-builder/ # Page builder tools
 ├── pages/                # All pages (always with StandardHeader)
 ├── api/                  # HTTP client and services
@@ -84,6 +86,13 @@ docs/
 - **Prototype phase**: JSON files in `src/assets/data/`
 - **Integration**: HTTP client points to backend via `VITE_API_BASE_URL`
 - **Services**: Domain-specific services that follow REST contracts
+
+### Email & Calendar Integration
+
+- **Email Automation**: Send emails directly from tasks using Microsoft Graph API
+- **Calendar Integration**: Schedule meetings and calls with automatic calendar events
+- **Template System**: Pre-built email templates with variable substitution
+- **Outlook Integration**: Native integration with Microsoft Outlook and Teams
 
 ### Components and layout
 

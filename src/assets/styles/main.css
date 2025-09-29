@@ -357,6 +357,7 @@
 }
 
 @layer components {
+
   /* Form size utility for consistent compact inputs/selects */
   .form-xs {
     height: 2rem;
@@ -369,6 +370,9 @@
     /* 10px at 16px root */
     line-height: 1rem;
     /* match xs line-height rhythm */
+    margin-bottom: 0.5rem;
+    /* 8px spacing between label and input */
+    display: block;
     @apply font-medium text-foreground/80;
   }
 
@@ -406,6 +410,9 @@
 
   .text-form-label {
     font-size: 0.625rem;
+    margin-bottom: 0.5rem;
+    /* 8px spacing between label and input */
+    display: block;
     @apply font-medium text-foreground/80;
   }
 

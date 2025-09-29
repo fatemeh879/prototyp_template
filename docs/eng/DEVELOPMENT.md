@@ -38,6 +38,29 @@ for AI-driven development in the MoxMaster template.
 - **Tooltips**: Implement immediately with `@/ui/tooltip`
 - **Toasts**: Use `useToast` (ToastContainer already mounted in `App.vue`)
 
+### Search and Filter Consistency (Updated December 2024)
+
+**CRITICAL**: Always use the standardized search and filter implementation to maintain consistency across the application.
+
+- **Search Implementation**: Use `ListPage` component's built-in search functionality via `search-placeholder` and `search-query` props
+- **Filter System**: Use `ViewControls` component's `filters` prop array instead of custom filter implementations
+- **Layout Pattern**: Search appears on the left, filters on the right, all in the same row
+- **Styling**: Use semantic CSS classes (`form-xs`) following the project's typography rules
+- **State Management**: Handle filter changes through the `@filter-change` event with proper key-value mapping
+
+**Example Implementation**:
+```vue
+<ListPage
+  :search-query="searchQuery"
+  search-placeholder="Search items..."
+  :filters="filterOptions"
+  @update:search-query="searchQuery = $event"
+  @filter-change="handleFilterChange"
+>
+```
+
+**Never**: Create custom search inputs or filter layouts - always use the established patterns.
+
 ### Data flow and API connection
 
 - **Prototype**: Read from JSON files

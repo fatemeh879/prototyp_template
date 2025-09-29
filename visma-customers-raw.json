@@ -1,0 +1,203 @@
+{
+  "value": [
+    {
+      "internalId": 2466,
+      "id": "10001",
+      "name": "Gästkund webb",
+      "currencyId": "SEK",
+      "customerClassId": "200",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2723,
+        "countryId": "SE"
+      },
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2467,
+      "id": "10002",
+      "name": "A & M Sandstrom AB",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2724,
+        "countryId": "SE",
+        "taxRegistrationId": "SE556864871001",
+        "corporateId": "5568648710"
+      },
+      "addressLine1": "Skintabyvägen 8",
+      "postalCode": "30560",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2468,
+      "id": "10003",
+      "name": "K A Hansén Trädgård AB",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2725,
+        "countryId": "SE",
+        "corporateId": "5592408495"
+      },
+      "addressLine1": "c/o Albin Hansén",
+      "addressLine2": "Kantyxegatan 23",
+      "postalCode": "21376",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2469,
+      "id": "10004",
+      "name": "A&K Entreprenad AB",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2726,
+        "countryId": "SE",
+        "taxRegistrationId": "SE556805730001",
+        "corporateId": "5568057300"
+      },
+      "addressLine1": "Idrottsvägen 8",
+      "postalCode": "13450",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2470,
+      "id": "10005",
+      "name": "A. Nordbecks Entreprenad Aktiebolag",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2727,
+        "countryId": "SE",
+        "taxRegistrationId": "SE556128965201",
+        "corporateId": "5561289652"
+      },
+      "addressLine1": "Lilla Industrigatan 1",
+      "postalCode": "27430",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2471,
+      "id": "10006",
+      "name": "A.A Landscaping",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2728,
+        "countryId": "SE",
+        "taxRegistrationId": "SE580417401801",
+        "corporateId": "5804174018"
+      },
+      "addressLine1": "Björnstorp 863",
+      "postalCode": "24013",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2472,
+      "id": "10007",
+      "name": "A.E Entreprenad AB",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2729,
+        "countryId": "SE",
+        "taxRegistrationId": "SE559298448701",
+        "corporateId": "5592984487"
+      },
+      "addressLine1": "Olshammargatan 64 LGh 1303",
+      "postalCode": "12476",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2473,
+      "id": "10008",
+      "name": "AA Golvbehandlignar AB",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2730,
+        "countryId": "SE",
+        "taxRegistrationId": "SE556926369101",
+        "corporateId": "5569263691"
+      },
+      "addressLine1": "Murkelvägen 75",
+      "postalCode": "18434",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2474,
+      "id": "10009",
+      "name": "AB Cyréns Trädgårds Anläggning",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2731,
+        "countryId": "SE",
+        "taxRegistrationId": "SE556343227601",
+        "corporateId": "5563432276"
+      },
+      "addressLine1": "Celsiusgatan 40",
+      "postalCode": "21214",
+      "country": "SVERIGE",
+      "salutation": "MÄRKNING MED NAMN",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    },
+    {
+      "internalId": 2475,
+      "id": "10010",
+      "name": "AB Garden",
+      "currencyId": "SEK",
+      "customerClassId": "100",
+      "defaultLocation": {
+        "id": "Primär",
+        "name": "Primärplats",
+        "internalId": 2732,
+        "countryId": "SE",
+        "taxRegistrationId": "SE841122663501",
+        "corporateId": "8411226635"
+      },
+      "addressLine1": "c/o Benkel",
+      "addressLine2": "Ljunghallavägen 80",
+      "postalCode": "44195",
+      "country": "SVERIGE",
+      "status": "A",
+      "exportType": "DOMESTIC"
+    }
+  ],
+  "totalCount": 5376
+}

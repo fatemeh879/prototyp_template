@@ -67,8 +67,8 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
   'update:searchQuery': [value: string];
   'update:viewMode': [value: 'list' | 'grid'];
-  'update:currentPage': [page: number];
-  'update:itemsPerPage': [itemsPerPage: number];
+  'update:page': [page: number];
+  'update:page-size': [itemsPerPage: number];
   'row-click': [row: Record<string, unknown>];
   'filter-change': [payload: { index: number; value: string; filter: Filter }];
   refresh: [];
@@ -144,8 +144,8 @@ const isLoadingState = computed(() => props.loading);
         :total-items="totalItems"
         :current-page="currentPage"
         :items-per-page="itemsPerPage"
-        @update:current-page="emit('update:currentPage', $event)"
-        @update:items-per-page="emit('update:itemsPerPage', $event)"
+        @update:current-page="emit('update:page', $event)"
+        @update:items-per-page="emit('update:page-size', $event)"
       />
     </div>
   </div>

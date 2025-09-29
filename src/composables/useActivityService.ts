@@ -160,20 +160,32 @@ export function useActivityService() {
   };
 
   // Customer operations
-  const getCustomers = async () => {
-    if (!service.value) await initService();
+  const getCustomers = async (pageIndex: number = 0) => {
+    const url = `https://salesorder.visma.net/api/v3/Customers?pageSize=100&pageIndex=${pageIndex}`;
+    const accessToken = localStorage.getItem('visma_token');
+    const response = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
+    const data = await response.json();
+    return data.value;
 
-    try {
-      loading.value = true;
-      error.value = null;
-      const response = await service.value!.getCustomers();
-      return response;
-    } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Failed to get customers';
-      throw err;
-    } finally {
-      loading.value = false;
-    }
+    // debugger;
+    // if (!service.value) await initService();
+
+    // try {
+    //   loading.value = true;
+    //   error.value = null;
+    //   const response = await service.value!.getCustomers();
+    //   return response;
+    // } catch (err) {
+    //   error.value = err instanceof Error ? err.message : 'Failed to get customers';
+    //   throw err;
+    // } finally {
+    //   loading.value = false;
+    // }
   };
 
   // Quote operations

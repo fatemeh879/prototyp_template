@@ -7,6 +7,9 @@ export { useAuth } from '@/composables/useAuth';
 // Export API composables
 export { useApi, useApiList, useApiItem } from '@/composables/useApi';
 
+// Export page management composables
+export { usePageService } from '@/composables/usePageService';
+
 // Export types
 export type { ToastOptions, ToastData, ToastAction } from '@/types/ui';
 

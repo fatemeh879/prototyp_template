@@ -8,6 +8,8 @@ import { Input } from '@/ui/input';
 import { Label } from '@/ui/label';
 import { Button } from '@/ui/button';
 import { Upload } from 'lucide-vue-next';
+import VismaLogin from '@/components/common/VismaLogin.vue';
+import EmailTestComponent from '@/components/features/email/EmailTestComponent.vue';
 
 const { success, error } = useToast();
 
@@ -214,6 +216,12 @@ const handleLogoChange = (event: Event) => {
             </div>
           </div>
         </div>
+
+        <!-- Visma Integration Section -->
+        <VismaLogin />
+
+        <!-- Email Integration Section -->
+        <EmailTestComponent />
       </template>
     </DetailPage>
   </div>

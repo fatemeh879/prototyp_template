@@ -10,6 +10,13 @@ Enkla, korta beslut för spårbarhet. Skapa nya poster högst upp.
 - Konsekvenser: Bättre onboarding, tydlig spårbarhet.
 - Alternativ: Fördela på fler filer — bedömdes överdrivet initialt.
 
+#### [ADR-002] Standardisering av sök- och filterfält (2024-12-18)
+
+- Kontext: Flera komponenter (ActivityList, CustomerList, QuoteList) hade inkonsekventa sök- och filterimplementationer. ActivityList hade anpassad söklogik med varierande styling, medan andra sidor använde ListPage:s inbyggda funktionalitet. Detta orsakade underhållsoverhead och inkonsekvent användarupplevelse.
+- Beslut: Standardisera all sök- och filterfunktionalitet för att använda ListPage-komponentens inbyggda ViewControls-system. Ta bort anpassade sökimplementationer och migrera till filters prop array-mönstret. Upprätthåll konsekvent styling med semantiska CSS-klasser (form-xs) och enkelradslayout (sök vänster, filter höger).
+- Konsekvenser: Konsekvent användarupplevelse över alla listsidor, minskad koddupliceering, enklare underhåll och bättre efterlevnad av designsystemet. Alla framtida listsidor måste följa detta mönster.
+- Alternativ: Fortsätta med blandade implementationer — förkastat p.g.a. underhållsbörda och inkonsekvent UX. Skapa ny delad sökkomponent — förkastat eftersom ViewControls redan tillhandahåller denna funktionalitet.
+
 #### [ADR-XXX] <Titel> (YYYY-MM-DD)
 
 #### [ADR-001] Säker hantering av företagsinställningar och browser-API (2025-08-14)

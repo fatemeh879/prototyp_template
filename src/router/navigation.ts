@@ -1,7 +1,9 @@
 import {
   Activity,
+  Building2,
   Calendar,
   Code,
+  FileText,
   LayoutDashboard,
   Package,
   Paintbrush,
@@ -22,13 +24,13 @@ export const mainNavigationItems: MainNavigationItem[] = [
     permissions: ['H', 'A', 'SA'],
   },
   {
-    name: 'Activities',
+    name: 'Projects',
     path: '/activities',
     icon: Activity,
     permissions: ['H', 'A', 'SA'],
     dropdown: [
       {
-        name: 'Activity Management',
+        name: 'Project Management',
         icon: Activity,
         children: [
           {
@@ -37,15 +39,27 @@ export const mainNavigationItems: MainNavigationItem[] = [
             icon: LayoutDashboard,
             permissions: ['H', 'A', 'SA'],
           },
-      {
-        name: 'All Activities',
-        path: '/activities',
-        icon: Activity,
-        permissions: ['H', 'A', 'SA'],
-      },
+          {
+            name: 'All Projects',
+            path: '/activities',
+            icon: Activity,
+            permissions: ['H', 'A', 'SA'],
+          },
         ],
       },
     ],
+  },
+  {
+    name: 'Customers',
+    path: '/customers',
+    icon: Building2,
+    permissions: ['H', 'A', 'SA'],
+  },
+  {
+    name: 'Quotes',
+    path: '/quotes',
+    icon: FileText,
+    permissions: ['H', 'A', 'SA'],
   },
 ];
 
@@ -65,6 +79,12 @@ export const bottomNavigationItems: MainNavigationItem[] = [
             name: 'Page Builder',
             path: '/page-builder',
             icon: Paintbrush,
+            permissions: ['H', 'A', 'SA'],
+          },
+          {
+            name: 'Page Management',
+            path: '/page-management',
+            icon: Package,
             permissions: ['H', 'A', 'SA'],
           },
         ],

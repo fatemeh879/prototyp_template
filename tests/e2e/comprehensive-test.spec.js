@@ -84,7 +84,10 @@ test.describe('Comprehensive Application Test', () => {
     }
 
     // Take final screenshot
-    await page.screenshot({ path: 'tests/screenshots/comprehensive-test-final.png', fullPage: true });
+    await page.screenshot({
+      path: 'tests/screenshots/comprehensive-test-final.png',
+      fullPage: true,
+    });
 
     console.log('=== ALL TESTS COMPLETED SUCCESSFULLY ===');
   });
